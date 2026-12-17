@@ -38,16 +38,6 @@ export function DesignSwitcher() {
         <span className="h-4 w-px bg-cream/20 mx-1" aria-hidden="true" />
 
         <Link
-          href="/servicios"
-          className={`px-3 py-1.5 rounded-full text-[11px] uppercase tracking-[0.14em] transition-colors ${
-            pathname === "/servicios"
-              ? "bg-rose-soft text-charcoal font-medium"
-              : "text-cream/75 hover:text-cream"
-          }`}
-        >
-          Catálogo
-        </Link>
-        <Link
           href="/admin/turnos"
           className={`px-3 py-1.5 rounded-full text-[11px] uppercase tracking-[0.14em] transition-colors ${
             pathname?.startsWith("/admin")
