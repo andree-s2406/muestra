@@ -68,10 +68,10 @@ export default function PublicTurnosPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-clip">
       <Diseno1Navbar />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 lg:px-14 py-10 sm:py-14 space-y-10">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 lg:px-14 pt-24 sm:pt-28 pb-10 sm:pb-14 space-y-10">
         <div className="space-y-2 border-b border-[#C5A059]/40 pb-6">
           <p className="text-[11px] uppercase tracking-[0.22em] text-[#C5A059]">
             RESERVA ONLINE • SEDE RECOLETA

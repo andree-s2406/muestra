@@ -24,7 +24,7 @@ function Diseno1NavbarContent() {
   const accountLabel = user ? "Mi Cuenta" : "Iniciar sesión";
 
   return (
-    <header className="sticky top-0 z-50 bg-[#FAF6F2]/95 backdrop-blur-xs border-b border-[#C5A059]/40">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#FAF6F2]/95 backdrop-blur-sm border-b border-[#C5A059]/30">
       <div className="max-w-7xl mx-auto h-16 sm:h-20 px-4 sm:px-8 lg:px-14 flex items-center justify-between gap-2">
         {/* Izquierda: hamburguesa en móvil, enlaces en escritorio */}
         <div className="w-16 md:w-auto flex items-center justify-start">
@@ -158,7 +158,7 @@ export function Diseno1Navbar() {
   return (
     <Suspense
       fallback={
-        <header className="sticky top-0 z-50 h-16 sm:h-20 bg-[#FAF6F2]/95 border-b border-[#C5A059]/40" />
+        <header className="fixed top-0 left-0 right-0 z-50 h-16 sm:h-20 bg-[#FAF6F2]/95 backdrop-blur-sm border-b border-[#C5A059]/30" />
       }
     >
       <Diseno1NavbarContent />

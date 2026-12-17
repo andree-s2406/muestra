@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
 import { Diseno2Navbar } from "@/components/diseno-2/Navbar";
 import { Diseno2Footer } from "@/components/diseno-2/Footer";
+import { DesignSwitcher } from "@/components/layout/DesignSwitcher";
 import { BOUTIQUE_PRODUCTS, TREATMENTS, formatPrice } from "@/data/mock-data";
 import { useCart } from "@/context/CartContext";
 
@@ -158,17 +159,17 @@ function Diseno2CatalogoContent() {
             CARTA DE SERVICIOS • 2026
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl text-[#2C2A29] mt-2">
-            Nuestros Rituales
+            Nuestros Tratamientos
           </h1>
           <p className="text-sm text-[#5C5552] mt-2 max-w-xl leading-relaxed">
             Protocolos de autor en coloración, alisados orgánicos, manicura
-            rusa, pestañas y fórmulas de cuidado para continuar el ritual en
+            rusa, pestañas y fórmulas de cuidado para continuar el cuidado en
             casa.
           </p>
 
           {/* Barra de filtros enmarcada en dorado */}
           <div className="border-y border-[#C5A059]/45 py-3.5 mt-8 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-5 sm:gap-7 overflow-x-auto max-w-full pb-1 sm:pb-0">
+            <div className="flex items-center gap-5 sm:gap-7 overflow-x-auto max-w-full pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {FILTER_TABS.map((tab) => {
                 const isActive = activeFilter === tab.slug;
                 return (
@@ -239,7 +240,7 @@ function Diseno2CatalogoContent() {
 
             <div className="space-y-3 text-center md:text-left max-w-2xl">
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#C5A059]">
-                RITUAL INSIGNIA • {heroEntry.durationOrSize}
+                TRATAMIENTO INSIGNIA • {heroEntry.durationOrSize}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl text-[#2C2A29]">
                 <button
@@ -290,33 +291,33 @@ function Diseno2CatalogoContent() {
           </div>
 
           {gridEntries.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-16 justify-items-center">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-8 md:gap-x-12 md:gap-y-16 justify-items-center">
               {gridEntries.map((entry) => (
                 <article
                   key={entry.id}
-                  className="w-full max-w-[300px] flex flex-col items-center text-center"
+                  className="w-full max-w-[300px] h-full flex flex-col items-center text-center"
                 >
                   <button
                     type="button"
                     onClick={() => setDetailItem(entry)}
-                    className="w-full max-w-[280px] aspect-[3/4] rounded-t-full border border-[#C5A059] p-1.5 pb-0 cursor-pointer group"
+                    className="w-full max-w-[165px] md:max-w-[280px] aspect-[3/4] rounded-t-full border border-[#C5A059] p-1 md:p-1.5 pb-0 cursor-pointer group shrink-0"
                   >
                     <div className="relative w-full h-full rounded-t-full overflow-hidden bg-[#EFE3DC]">
                       <Image
                         src={entry.image}
                         alt={entry.name}
                         fill
-                        sizes="(max-width: 768px) 80vw, 280px"
+                        sizes="(max-width: 768px) 45vw, 280px"
                         className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     </div>
                   </button>
 
-                  <div className="pt-6 space-y-2.5 max-w-[300px]">
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#C5A059] tabular-nums">
+                  <div className="pt-3.5 md:pt-6 flex-1 flex flex-col items-center w-full max-w-[300px]">
+                    <p className="text-[9px] md:text-[11px] uppercase tracking-[0.12em] md:tracking-[0.18em] text-[#C5A059] truncate max-w-full tabular-nums">
                       {entry.category} • {entry.durationOrSize}
                     </p>
-                    <h3 className="font-serif text-2xl text-[#2C2A29] leading-snug">
+                    <h3 className="font-serif text-base md:text-2xl text-[#2C2A29] leading-snug line-clamp-2 mt-1">
                       <button
                         type="button"
                         onClick={() => setDetailItem(entry)}
@@ -325,28 +326,33 @@ function Diseno2CatalogoContent() {
                         {entry.name}
                       </button>
                     </h3>
-                    <p className="text-xs text-[#5C5552] leading-relaxed line-clamp-2">
+                    <p className="hidden md:block text-xs text-[#5C5552] leading-relaxed line-clamp-2 mt-2">
                       {entry.description}
                     </p>
-                    <p className="text-sm font-medium tabular-nums text-[#2C2A29] pt-1">
-                      {formatPrice(entry.price)}
-                    </p>
-                    <div className="pt-2 flex items-center justify-center gap-3.5">
-                      <button
-                        type="button"
-                        onClick={() => setDetailItem(entry)}
-                        className="text-xs tracking-wide text-[#2C2A29] border-b border-[#C5A059] pb-0.5 hover:text-[#7D4E4A] transition-colors cursor-pointer whitespace-nowrap"
-                      >
-                        Ver detalle
-                      </button>
-                      <span className="text-[#C5A059] text-xs">•</span>
-                      <button
-                        type="button"
-                        onClick={() => handleAddToCart(entry)}
-                        className="text-xs tracking-wide text-[#2C2A29] border-b border-[#C5A059] pb-0.5 hover:text-[#7D4E4A] transition-colors cursor-pointer whitespace-nowrap"
-                      >
-                        Reservar
-                      </button>
+
+                    <div className="mt-auto pt-2.5 md:pt-3 w-full space-y-2">
+                      <p className="text-xs md:text-sm font-medium tabular-nums text-[#2C2A29]">
+                        {formatPrice(entry.price)}
+                      </p>
+                      <div className="flex items-center justify-center gap-3.5">
+                        <button
+                          type="button"
+                          onClick={() => setDetailItem(entry)}
+                          className="hidden md:inline text-xs tracking-wide text-[#2C2A29] border-b border-[#C5A059] pb-0.5 hover:text-[#7D4E4A] transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          Ver detalle
+                        </button>
+                        <span className="hidden md:inline text-[#C5A059] text-xs">
+                          •
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleAddToCart(entry)}
+                          className="text-xs tracking-wide text-[#2C2A29] border-b border-[#C5A059] pb-0.5 hover:text-[#7D4E4A] transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          Agendar ↗
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -358,6 +364,7 @@ function Diseno2CatalogoContent() {
 
       {/* D. Footer del Diseño 2 */}
       <Diseno2Footer />
+      <DesignSwitcher />
 
       {/* Modal de Detalle Editorial */}
       {detailItem && (

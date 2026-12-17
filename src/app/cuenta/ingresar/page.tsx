@@ -48,10 +48,10 @@ export default function CuentaIngresarPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-clip">
       <Diseno1Navbar />
 
-      <main className="flex-1 flex items-center justify-center px-5 py-12 sm:py-16">
+      <main className="flex-1 flex items-center justify-center px-5 pt-24 sm:pt-28 pb-12 sm:pb-16">
         <div className="w-full max-w-md bg-white border border-[#C5A059]/40 rounded-2xl p-6 sm:p-8 space-y-6">
           <div className="text-center space-y-1.5">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#C5A059]">

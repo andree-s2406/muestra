@@ -88,10 +88,10 @@ export default function CuentaPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-clip">
       <Diseno1Navbar />
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 lg:px-14 py-10 sm:py-14 space-y-12">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 lg:px-14 pt-24 sm:pt-28 pb-10 sm:pb-14 space-y-12">
         {/* Cabecera */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#C5A059]/40 pb-6">
           <div>

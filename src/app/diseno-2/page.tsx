@@ -74,7 +74,7 @@ const FEATURED_FOUR = [
 ];
 
 export default function Diseno2Page() {
-  const { addItem, openDrawer, totalCount } = useCart();
+  const { addItem } = useCart();
 
   const handleBookTreatment = (treatmentId: string) => {
     const tr = TREATMENTS.find((t) => t.id === treatmentId) ?? TREATMENTS[0];
@@ -89,12 +89,12 @@ export default function Diseno2Page() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29]">
+    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-clip">
       <Diseno2Navbar darkHeroLogo />
-      {/* 1. PRIMERA VISTA — HERO (h-screen, 50% / 50% en Desktop) */}
+      {/* 1. PRIMERA VISTA — HERO (50% / 50% en Desktop, superpuesto limpio en móvil) */}
       <section className="grid grid-cols-1 lg:grid-cols-2 lg:h-screen lg:min-h-[760px]">
         {/* Columna Izquierda */}
-        <div className="bg-[#7D4E4A] relative overflow-hidden flex flex-col justify-between p-8 sm:p-12 lg:p-16 min-h-[640px] lg:min-h-0 text-[#FAF6F2]">
+        <div className="bg-[#7D4E4A] relative overflow-hidden flex flex-col justify-between min-h-[540px] lg:min-h-0 pt-20 pb-24 px-6 sm:px-12 lg:p-16 text-[#FAF6F2]">
           {/* Bloque vertical malva rosado más claro detrás del arco (55% derecho) */}
           <div
             aria-hidden="true"
@@ -102,18 +102,18 @@ export default function Diseno2Page() {
           />
 
           {/* Espacio superior limpio sin texto duplicado */}
-          <div className="relative z-10 h-6" aria-hidden="true" />
+          <div className="relative z-10 h-4 lg:h-6" aria-hidden="true" />
 
-          {/* Fotografía en Arco */}
-          <div className="pointer-events-none absolute right-0 bottom-0 w-[72%] h-[92%] z-0 pr-3 sm:pr-5">
-            <div className="h-full w-full rounded-t-full border border-[#C5A059] p-2 pb-0">
+          {/* Fotografía en Arco a la derecha (móvil y escritorio) */}
+          <div className="pointer-events-none absolute right-0 bottom-0 w-[72%] h-[88%] lg:h-[92%] z-0 pr-3 sm:pr-5">
+            <div className="h-full w-full rounded-t-full border border-[#C5A059] p-1.5 sm:p-2 pb-0">
               <div className="h-full w-full rounded-t-full overflow-hidden relative bg-[#6E4541]">
                 <Image
                   src="/images/portrait-aura.jpg"
-                  alt="Retrato editorial AURA Alta Estética & Ritual"
+                  alt="Retrato editorial AURA Alta Estética & Cuidado"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 75vw, 36vw"
+                  sizes="(max-width: 1024px) 72vw, 36vw"
                   className="object-cover object-[50%_15%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#7D4E4A]/70 via-[#7D4E4A]/15 to-transparent" />
@@ -121,59 +121,54 @@ export default function Diseno2Page() {
             </div>
           </div>
 
-          {/* Bloque Central Superpuesto */}
-          <div className="relative z-10 max-w-[500px] my-auto py-8 pl-4 sm:pl-12 lg:pl-20">
-            <p className="font-serif font-medium text-7xl xl:text-[96px] leading-[0.95] text-[#FAF6F2]">
-              AURA
-            </p>
-            <p className="text-[13px] text-[#FAF6F2]/80 mt-2 mb-6">
-              Alta Estética &amp; Ritual
-            </p>
+          {/* Degradado muy sutil oscuro solo en móvil detrás del texto izquierdo */}
+          <div
+            aria-hidden="true"
+            className="lg:hidden pointer-events-none absolute inset-y-0 left-0 w-[68%] bg-gradient-to-r from-[#4E2F2C]/55 via-[#7D4E4A]/20 to-transparent z-[1]"
+          />
 
-            <h1 className="font-serif text-5xl xl:text-[62px] leading-[1.05] text-[#FAF6F2]">
+          {/* Bloque Central Superpuesto (sin logo AURA duplicado ni enlace secundario) */}
+          <div className="relative z-10 max-w-[380px] sm:max-w-[460px] my-auto py-8 sm:pl-6 lg:pl-20 text-left">
+            <h1 className="font-serif text-[34px] sm:text-5xl xl:text-[56px] leading-[1.06] text-[#FAF6F2]">
               Tu belleza como santuario.
             </h1>
 
-            <p className="mt-6 max-w-[400px] text-[14px] text-[#FAF6F2]/95 leading-relaxed">
+            <p className="mt-4 sm:mt-5 max-w-[270px] sm:max-w-[380px] text-xs sm:text-sm leading-relaxed text-[#FAF6F2]/95">
               Estudio privado especializado en Color de pelo, Alisados
               orgánicos, Uñas y Pestañas diseñados a tu medida.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-6 sm:mt-7">
               <Link
                 href="/diseno-2/catalogo"
-                className="inline-flex items-center gap-2 bg-[#C5A059] text-[#2C2A29] px-6 py-3 rounded text-sm font-medium hover:bg-[#FAF6F2] transition-colors"
+                className="inline-flex items-center gap-2 bg-[#C5A059] text-[#2C2A29] py-3 px-6 text-sm rounded font-medium shadow-md shadow-[#2C2A29]/25 hover:bg-[#FAF6F2] transition-colors"
               >
                 Explorar la experiencia
                 <ArrowUpRight className="w-4 h-4 stroke-[1.75]" />
               </Link>
-              <button
-                type="button"
-                onClick={openDrawer}
-                className="text-[#FAF6F2] text-sm underline underline-offset-4 hover:text-[#C5A059] transition-colors cursor-pointer"
-              >
-                Agendar consulta ({totalCount})
-              </button>
             </div>
           </div>
 
           {/* Pie izquierdo */}
-          <div className="relative z-10">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#FAF6F2]/85">
+          <div className="relative z-10 sm:pl-6 lg:pl-20 text-left">
+            <p className="text-[10px] lg:text-[11px] uppercase tracking-[0.16em] lg:tracking-[0.18em] text-[#FAF6F2]/85">
               ATENCIÓN EXCLUSIVA CON CITA PREVIA
             </p>
           </div>
         </div>
 
         {/* Columna Derecha */}
-        <div className="bg-[#F4E6DF] relative flex flex-col justify-between px-8 sm:px-12 lg:px-16 pb-10 lg:pb-12 border-t lg:border-t-0 lg:border-l border-[#C5A059]/45">
+        <div className="bg-[#F4E6DF] relative flex flex-col justify-between px-5 sm:px-12 lg:px-16 py-6 lg:py-0 lg:pb-12 border-t lg:border-t-0 lg:border-l border-[#C5A059]/45">
           {/* Espaciador para el Navbar fijo */}
           <div className="hidden lg:block h-20" aria-hidden="true" />
 
-          {/* Lista Numerada Editorial */}
-          <div className="my-auto divide-y divide-[#C5A059]/40">
+          {/* Lista Numerada Editorial (carrusel horizontal en móvil) */}
+          <div className="my-auto flex md:grid md:grid-cols-3 lg:flex lg:flex-col gap-5 lg:gap-0 lg:divide-y lg:divide-[#C5A059]/40 overflow-x-auto md:overflow-visible snap-x snap-mandatory px-5 md:px-0 -mx-5 md:mx-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {HERO_RITUALS.map((r) => (
-              <article key={r.num} className="py-7 flex items-start gap-6">
+              <article
+                key={r.num}
+                className="shrink-0 w-[80%] sm:w-[55%] md:w-auto snap-center md:snap-align-none py-4 lg:py-7 border-r border-[#C5A059]/30 pr-5 last:border-r-0 md:border-r-0 md:pr-0 flex items-start gap-4 lg:gap-6"
+              >
                 <span className="font-serif text-4xl leading-none text-[#C5A059] tabular-nums shrink-0">
                   {r.num} /
                 </span>
@@ -225,20 +220,20 @@ export default function Diseno2Page() {
             </Link>
           </div>
 
-          {/* Mobile swipe carousel -> Desktop 4-column unboxed arch layout */}
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-4 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-8 md:overflow-visible md:pb-0">
+          {/* Mobile swipe carousel -> Desktop 3/4-column unboxed arch layout */}
+          <div className="flex md:grid md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory px-5 md:px-0 -mx-5 md:mx-0 pb-4 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {FEATURED_FOUR.map((item) => (
               <article
                 key={item.id}
-                className="min-w-[74%] sm:min-w-[44%] md:min-w-0 snap-start flex flex-col items-center text-center"
+                className="shrink-0 w-[76%] sm:w-[55%] md:w-auto snap-start flex flex-col items-center text-center"
               >
-                <div className="w-full aspect-[3/4] rounded-t-full border border-[#C5A059]/70 p-2 pb-0">
+                <div className="w-full aspect-[4/3] md:aspect-[3/4] rounded-t-full border border-[#C5A059]/70 p-2 pb-0">
                   <div className="relative w-full h-full rounded-t-full overflow-hidden bg-[#EFE3DC]">
                     <Image
                       src={item.image}
                       alt={item.title}
                       fill
-                      sizes="(max-width: 768px) 74vw, 24vw"
+                      sizes="(max-width: 768px) 76vw, 24vw"
                       className="object-cover"
                     />
                   </div>
@@ -302,40 +297,42 @@ export default function Diseno2Page() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="flex md:grid md:grid-cols-4 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth px-5 md:px-0 pb-4 -mx-5 md:mx-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {BOUTIQUE_PRODUCTS.map((product) => (
               <article
                 key={product.id}
-                className="bg-[#FAF6F2] border border-[#C5A059]/35 rounded-xl p-5 flex flex-col justify-between gap-5"
+                className="shrink-0 w-[68%] sm:w-[45%] md:w-auto snap-center md:snap-align-none bg-[#FAF6F2] border border-[#C5A059]/35 rounded-xl p-3.5 md:p-5 flex flex-col h-full gap-3 md:gap-5"
               >
-                <div className="space-y-4">
-                  <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#C5A059]/25 bg-[#EFE3DC]">
+                <div className="space-y-2.5 md:space-y-4">
+                  <div className="relative aspect-square md:aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#C5A059]/25 bg-[#EFE3DC]">
                     <Image
                       src={product.image}
                       alt={product.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, 25vw"
+                      sizes="(max-width: 768px) 50vw, 25vw"
                       className="object-cover"
                     />
                   </div>
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em]">
-                      <span className="text-[#C5A059]">{product.category}</span>
-                      <span className="text-[#6E6966] tabular-nums">
+                  <div className="space-y-1 md:space-y-1.5">
+                    <div className="flex items-center justify-between gap-1 text-[10px] md:text-[11px] uppercase tracking-[0.12em]">
+                      <span className="text-[#C5A059] truncate">
+                        {product.category}
+                      </span>
+                      <span className="text-[#6E6966] tabular-nums shrink-0">
                         {product.size}
                       </span>
                     </div>
-                    <h3 className="font-serif text-xl text-[#2C2A29]">
+                    <h3 className="font-serif text-base md:text-xl text-[#2C2A29] leading-snug line-clamp-2">
                       {product.name}
                     </h3>
-                    <p className="text-xs text-[#6E6966] leading-relaxed line-clamp-2">
+                    <p className="hidden md:block text-xs text-[#6E6966] leading-relaxed line-clamp-2">
                       {product.shortDescription}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#C5A059]/30 flex items-center justify-between">
-                  <span className="text-sm font-medium tabular-nums text-[#2C2A29]">
+                <div className="mt-auto pt-3 md:pt-4 border-t border-[#C5A059]/30 flex items-center justify-between gap-2">
+                  <span className="text-xs md:text-sm font-medium tabular-nums text-[#2C2A29]">
                     {formatPrice(product.price)}
                   </span>
                   <button
@@ -349,7 +346,7 @@ export default function Diseno2Page() {
                         price: product.price,
                       })
                     }
-                    className="text-xs uppercase tracking-[0.16em] text-[#2C2A29] underline underline-offset-4 hover:text-[#C5A059] transition-colors cursor-pointer"
+                    className="text-[11px] md:text-xs uppercase tracking-[0.14em] text-[#2C2A29] underline underline-offset-4 hover:text-[#C5A059] transition-colors cursor-pointer"
                   >
                     + Añadir
                   </button>
@@ -376,13 +373,13 @@ export default function Diseno2Page() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-            {/* Mapa interactivo con filtro cálido y borde dorado */}
-            <div className="h-[420px] w-full rounded-xl border border-[#C5A059] overflow-hidden bg-[#F7E7E6]">
+            {/* Mapa interactivo */}
+            <div className="relative z-0 w-full h-[260px] lg:h-[320px] rounded-2xl overflow-hidden border border-[#C5A059]/40 bg-[#F6EFEA]">
               <iframe
                 title="Ubicación AURA Estética en Av. Alvear 1420"
-                src="https://maps.google.com/maps?q=Av.%20Alvear%201420,%20Buenos%20Aires&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                className="w-full h-full border-0 sepia-[.15] contrast-[.95]"
-                loading="lazy"
+                src="https://maps.google.com/maps?q=Av.+Alvear+1420,+Buenos+Aires&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                className="w-full h-full border-0 block"
+                allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>

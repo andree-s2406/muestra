@@ -72,10 +72,10 @@ export default function Diseno1Page() {
   const featuredProducts = BOUTIQUE_PRODUCTS.slice(0, 4);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-clip">
       <Diseno1Navbar />
 
-      <main className="flex-1 overflow-x-hidden">
+      <main className="flex-1 overflow-x-clip pt-16 sm:pt-20">
         {/* Hero Mobile-First */}
         <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 pt-6 lg:pt-12 pb-10 lg:pb-14">
           <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">

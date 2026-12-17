@@ -2,63 +2,70 @@ import Link from "next/link";
 
 export function Diseno2Footer() {
   return (
-    <footer className="bg-[#7D4E4A] text-[#FAF6F2] border-t border-[#C5A059]/45 py-14">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 text-xs">
-        <div className="md:col-span-5 space-y-2">
-          <p className="font-serif text-3xl tracking-[0.12em]">AURA</p>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#FAF6F2]/75">
-            Alta Estética &amp; Ritual
-          </p>
-          <p className="text-[#FAF6F2]/80 max-w-sm pt-2 leading-relaxed">
-            Estudio privado especializado en color de pelo, alisados orgánicos,
-            uñas y pestañas. Atención exclusiva con cita previa.
-          </p>
+    <footer className="bg-[#7D4E4A] text-[#FAF6F2] border-t border-[#C5A059]/45 pt-10 pb-24 md:pt-14 md:pb-8">
+      <div className="max-w-6xl mx-auto px-5 md:px-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-10 items-start">
+          {/* Logo */}
+          <div className="col-span-2 md:col-span-1 mb-1 md:mb-0 pb-5 md:pb-0 border-b border-white/15 md:border-b-0">
+            <p className="font-serif text-3xl tracking-[0.12em]">AURA</p>
+          </div>
+
+          {/* Navegación */}
+          <div>
+            <p className="text-[11px] tracking-[0.16em] uppercase font-medium text-[#E5C98E] mb-2.5">
+              Navegación
+            </p>
+            <ul className="space-y-2.5 text-sm text-[#FAF6F2]/90">
+              <li>
+                <Link href="/diseno-2/catalogo" className="hover:text-white">
+                  Servicios &amp; Tratamientos
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/diseno-2/catalogo?categoria=boutique"
+                  className="hover:text-white"
+                >
+                  Boutique en Casa
+                </Link>
+              </li>
+              <li>
+                <Link href="/diseno-2#ubicacion" className="hover:text-white">
+                  Ubicación &amp; Horarios
+                </Link>
+              </li>
+              <li>
+                <Link href="/turnos" className="hover:text-white">
+                  Reservar Turno
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Políticas */}
+          <div>
+            <p className="text-[11px] tracking-[0.16em] uppercase font-medium text-[#E5C98E] mb-2.5">
+              Políticas
+            </p>
+            <ul className="space-y-2.5 text-sm text-[#FAF6F2]/90">
+              <li>Cancelación con 24 hs</li>
+              <li>Tolerancia máxima 15 min</li>
+              <li>Diagnóstico sin cargo</li>
+            </ul>
+          </div>
         </div>
 
-        <div className="md:col-span-3 space-y-2">
-          <p className="uppercase tracking-[0.18em] text-[#C5A059]">
-            Navegación
-          </p>
-          <ul className="space-y-1.5 text-[#FAF6F2]/85">
-            <li>
-              <Link href="/diseno-2/catalogo" className="hover:text-white">
-                Servicios &amp; Rituales
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/diseno-2/catalogo?categoria=boutique"
-                className="hover:text-white"
-              >
-                Boutique en Casa
-              </Link>
-            </li>
-            <li>
-              <Link href="/diseno-2#ubicacion" className="hover:text-white">
-                Ubicación &amp; Horarios
-              </Link>
-            </li>
-            <li>
-              <Link href="/admin/turnos" className="hover:text-white">
-                Panel de Especialistas
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div className="md:col-span-2 space-y-2">
-          <p className="uppercase tracking-[0.18em] text-[#C5A059]">Políticas</p>
-          <ul className="space-y-1.5 text-[#FAF6F2]/85">
-            <li>Cancelación con 24 hs</li>
-            <li>Tolerancia máxima 15 min</li>
-            <li>Diagnóstico sin cargo</li>
-          </ul>
-        </div>
-
-        <div className="md:col-span-2 space-y-2 md:text-right">
-          <p className="uppercase tracking-[0.18em] text-[#C5A059]">Redes</p>
-          <p className="text-[#FAF6F2]/85">@aura.estetica</p>
-          <p className="text-[#FAF6F2]/60 pt-2">© 2026 AURA Atelier</p>
+        {/* Cierre inferior equilibrado */}
+        <div className="mt-8 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-[#FAF6F2]/75">
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-white/30 underline-offset-4 hover:text-white transition-colors"
+          >
+            @aura.estetica
+          </a>
+          <p>© 2026 AURA • ESTÉTICA</p>
         </div>
       </div>
     </footer>

@@ -107,13 +107,13 @@ function Diseno1CatalogoContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29]">
+    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-clip">
       <Diseno1Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip pt-16 sm:pt-20">
         {/* Cabecera cálida rosa empolvado */}
-        <section className="bg-[#F4E6DF]/70 border-b border-[#C5A059]/45 py-12">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-14 space-y-6">
+        <section className="bg-[#F4E6DF]/70 border-b border-[#C5A059]/45 py-6 md:py-10">
+          <div className="max-w-7xl mx-auto px-4 md:px-10 space-y-4">
             <Link
               href="/diseno-1"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#5C5552] hover:text-[#2C2A29] transition-colors"
@@ -122,21 +122,21 @@ function Diseno1CatalogoContent() {
               Volver al Estudio
             </Link>
 
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="space-y-2">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div className="space-y-1.5">
                 <p className="text-[11px] uppercase tracking-[0.22em] text-[#C5A059]">
                   AURA • ESTÉTICA
                 </p>
-                <h1 className="font-serif text-4xl sm:text-5xl text-[#2C2A29]">
+                <h1 className="font-serif text-3xl sm:text-5xl text-[#2C2A29]">
                   Carta de Servicios &amp; Boutique
                 </h1>
-                <p className="text-sm text-[#5C5552] max-w-xl">
+                <p className="text-xs sm:text-sm text-[#5C5552] max-w-xl">
                   Selecciona tu especialidad para ver duraciones, detalles y
                   reservar tu turno.
                 </p>
               </div>
 
-              <div className="flex items-center gap-5 overflow-x-auto max-w-full pb-1">
+              <div className="flex gap-4 overflow-x-auto px-4 md:px-0 -mx-4 md:mx-0 py-3 md:py-1 text-xs md:text-sm whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {TABS.map((tab) => {
                   const active = activeFilter === tab.slug;
                   return (
@@ -144,7 +144,7 @@ function Diseno1CatalogoContent() {
                       key={tab.slug}
                       type="button"
                       onClick={() => handleFilter(tab.slug)}
-                      className={`text-xs sm:text-sm whitespace-nowrap pb-1 transition-colors cursor-pointer ${
+                      className={`shrink-0 pb-1 transition-colors cursor-pointer ${
                         active
                           ? "border-b-2 border-[#C5A059] text-[#2C2A29] font-medium"
                           : "text-[#5C5552] hover:text-[#2C2A29]"
@@ -159,76 +159,74 @@ function Diseno1CatalogoContent() {
           </div>
         </section>
 
-        {/* Grilla cálida editorial */}
-        <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-14 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Grilla cálida editorial (2 cols móvil, 3 cols escritorio) */}
+        <section className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 px-4 md:px-10 py-6">
             {items.map((item) => (
               <article
                 key={item.id}
-                className="bg-[#F6EFEA]/75 border border-[#C5A059]/35 rounded-xl overflow-hidden flex flex-col justify-between"
+                className="flex flex-col h-full rounded-xl md:rounded-2xl overflow-hidden bg-[#F6EFEA] border border-[#C5A059]/30"
               >
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setDetail(item)}
-                    className="relative aspect-[4/3] w-full border-b border-[#C5A059]/30 bg-[#EFE3DC] block cursor-pointer group"
-                  >
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </button>
-                  <div className="p-6 space-y-2">
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#C5A059] tabular-nums">
-                      {item.category} • {item.durationOrSize}
-                    </p>
-                    <h2 className="font-serif text-2xl text-[#2C2A29]">
-                      <button
-                        type="button"
-                        onClick={() => setDetail(item)}
-                        className="hover:text-[#7D4E4A] transition-colors cursor-pointer text-left"
-                      >
-                        {item.name}
-                      </button>
-                    </h2>
-                    <p className="text-xs text-[#5C5552] leading-relaxed line-clamp-2">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setDetail(item)}
+                  className="relative aspect-[4/3] w-full border-b border-[#C5A059]/30 bg-[#EFE3DC] block cursor-pointer group shrink-0"
+                >
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </button>
 
-                <div className="px-6 py-4 border-t border-[#C5A059]/30 flex items-center justify-between">
-                  <span className="text-sm font-medium tabular-nums text-[#2C2A29]">
-                    {formatPrice(item.price)}
-                  </span>
-                  <div className="flex items-center gap-3 text-xs">
+                <div className="flex flex-col flex-1 p-3 md:p-5">
+                  <p className="text-[9px] md:text-[11px] tracking-[0.1em] uppercase text-[#C5A059] truncate tabular-nums">
+                    {item.category} • {item.durationOrSize}
+                  </p>
+                  <h2 className="font-serif text-base md:text-2xl leading-snug line-clamp-2 mt-1 text-[#2C2A29]">
                     <button
                       type="button"
                       onClick={() => setDetail(item)}
-                      className="text-[#5C5552] border-b border-[#C5A059]/60 pb-0.5 hover:text-[#2C2A29] cursor-pointer"
+                      className="hover:text-[#7D4E4A] transition-colors cursor-pointer text-left"
                     >
-                      Ver detalle
+                      {item.name}
                     </button>
-                    <span className="text-[#C5A059]">•</span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        addItem({
-                          kind: item.kind,
-                          id: item.id,
-                          name: item.name,
-                          category: item.category,
-                          price: item.price,
-                          durationMinutes: item.durationMinutes,
-                        })
-                      }
-                      className="text-[#2C2A29] border-b border-[#C5A059] pb-0.5 hover:text-[#7D4E4A] cursor-pointer"
-                    >
-                      Agendar ↗
-                    </button>
+                  </h2>
+                  <p className="hidden md:block text-sm text-[#2C2A29]/75 mt-2 leading-relaxed line-clamp-2">
+                    {item.description}
+                  </p>
+
+                  <div className="mt-auto pt-3 flex items-center justify-between gap-2 border-t border-[#C5A059]/20">
+                    <span className="text-xs md:text-base font-medium tabular-nums text-[#2C2A29]">
+                      {formatPrice(item.price)}
+                    </span>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setDetail(item)}
+                        className="hidden md:inline text-sm text-[#5C5552] underline decoration-[#C5A059]/60 underline-offset-4 hover:text-[#2C2A29] cursor-pointer"
+                      >
+                        Ver detalle
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          addItem({
+                            kind: item.kind,
+                            id: item.id,
+                            name: item.name,
+                            category: item.category,
+                            price: item.price,
+                            durationMinutes: item.durationMinutes,
+                          })
+                        }
+                        className="text-xs md:text-sm text-[#2C2A29] underline decoration-[#C5A059]/60 underline-offset-4 hover:decoration-[#C5A059] hover:text-[#7D4E4A] cursor-pointer whitespace-nowrap"
+                      >
+                        Agendar ↗
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>
