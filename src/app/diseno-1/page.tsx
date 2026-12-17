@@ -24,6 +24,14 @@ const MONTHS_ES = [
   "Diciembre",
 ];
 
+const UPCOMING_DAYS = [
+  { id: "2026-12-16", dayName: "Hoy", dayNum: "16" },
+  { id: "2026-12-17", dayName: "Jue", dayNum: "17" },
+  { id: "2026-12-18", dayName: "Vie", dayNum: "18" },
+  { id: "2026-12-19", dayName: "Sáb", dayNum: "19" },
+  { id: "2026-12-22", dayName: "Mar", dayNum: "22" },
+];
+
 function getCalendarData(date: Date) {
   const year = date.getFullYear();
   const month = date.getMonth();
@@ -64,69 +72,108 @@ export default function Diseno1Page() {
   const featuredProducts = BOUTIQUE_PRODUCTS.slice(0, 4);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29]">
+    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-hidden">
       <Diseno1Navbar />
 
-      <main className="flex-1">
-        {/* Hero con Escala Editorial Real */}
-        <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-14 pt-12 pb-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+      <main className="flex-1 overflow-x-hidden">
+        {/* Hero Mobile-First */}
+        <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 pt-6 lg:pt-12 pb-10 lg:pb-14">
+          <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             {/* Columna Izquierda: Composición Fotográfica */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-start">
-              <div className="relative pr-10 sm:pr-12 pb-6">
-                <div className="w-[300px] sm:w-[370px] h-[420px] sm:h-[440px] rounded-t-full border border-[#C5A059]/60 p-2 pb-0">
+            <div className="w-full lg:col-span-5 flex justify-center lg:justify-start">
+              <div className="relative w-full max-w-[280px] sm:max-w-[360px] mx-auto lg:mx-0">
+                <div className="w-[82%] max-w-[260px] sm:max-w-[340px] h-[300px] sm:h-[440px] mx-auto rounded-t-full border border-[#C5A059]/70 p-2 pb-0">
                   <div className="relative w-full h-full rounded-t-full overflow-hidden bg-[#EFE3DC]">
                     <Image
                       src="/images/portrait-aura.jpg"
                       alt="Retrato editorial de belleza en AURA"
                       fill
                       priority
-                      sizes="(max-width: 1024px) 100vw, 370px"
+                      sizes="(max-width: 1024px) 260px, 340px"
                       className="object-cover object-top"
                     />
                   </div>
                 </div>
 
-                {/* Foto cuadrada superpuesta con decisión */}
-                <div className="absolute right-0 bottom-10 w-[155px] h-[155px] sm:w-[175px] sm:h-[175px] rounded-xl overflow-hidden border-4 border-[#FAF6F2] shadow-lg bg-[#FAF6F2]">
+                {/* Foto cuadrada superpuesta */}
+                <div className="absolute -right-2 sm:-right-6 bottom-3 w-[100px] h-[100px] sm:w-[170px] sm:h-[170px] rounded-xl overflow-hidden border-4 border-[#FAF6F2] shadow-lg bg-[#FAF6F2]">
                   <Image
                     src="/images/service-nails.jpg"
                     alt="Detalle de manicura y cuidado"
                     fill
-                    sizes="175px"
+                    sizes="(max-width: 640px) 100px, 170px"
                     className="object-cover"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Columna Derecha: Titular y Widget Dorado Ampliado */}
-            <div className="lg:col-span-7 space-y-7">
-              <div className="space-y-3">
-                <h1 className="font-serif text-5xl lg:text-[64px] leading-[1.02] tracking-tight font-normal text-[#2C2A29] uppercase">
+            {/* Columna Derecha: Titular, CTA visible arriba del pliegue y Bloque Dorado */}
+            <div className="w-full lg:col-span-7 space-y-6 lg:space-y-7">
+              <div className="space-y-3 text-center lg:text-left">
+                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight font-normal text-[#2C2A29] uppercase">
                   Revela
                   <br />
                   Tu Esencia
                 </h1>
-                <p className="text-sm sm:text-base text-[#5C5552] max-w-lg leading-relaxed">
+                <p className="text-sm sm:text-base text-[#5C5552] max-w-lg mx-auto lg:mx-0 leading-relaxed">
                   Tratamientos de autor en Color, Alisados, Uñas y Pestañas.
                 </p>
+                <div className="pt-1">
+                  <Link
+                    href="/turnos"
+                    className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#C5A059] text-[#2C2A29] text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#b59049] transition-colors"
+                  >
+                    Reservar turno →
+                  </Link>
+                </div>
               </div>
 
-              {/* Tarjeta dorada interactiva ampliada */}
-              <div className="bg-gradient-to-br from-[#D8B673] to-[#C29B52] rounded-2xl p-6 shadow-md max-w-[540px] text-[#2C2A29]">
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                  <div className="sm:col-span-7">
-                    <p className="text-lg font-medium text-[#2C2A29]">
-                      Agenda tu turno hoy —
-                    </p>
-                    <p className="text-xs text-[#2C2A29]/85 mt-1">
-                      Selecciona especialidad y fecha preferida
-                    </p>
+              {/* Bloque Dorado de Turnos */}
+              <div className="bg-gradient-to-br from-[#D8B673] to-[#C29B52] rounded-2xl p-5 sm:p-6 shadow-md max-w-[540px] mx-auto lg:mx-0 text-[#2C2A29]">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                  <div className="md:col-span-7 space-y-3">
+                    <div>
+                      <p className="text-base sm:text-lg font-medium text-[#2C2A29]">
+                        Agenda tu turno hoy —
+                      </p>
+                      <p className="text-xs text-[#2C2A29]/85 mt-0.5">
+                        Selecciona fecha preferida en nuestra agenda
+                      </p>
+                    </div>
+
+                    {/* Tira fija de 5 días en móvil (no interactiva) + botón único */}
+                    <div className="md:hidden space-y-3.5">
+                      <div className="grid grid-cols-5 gap-2 pointer-events-none select-none">
+                        {UPCOMING_DAYS.map((d, idx) => (
+                          <div
+                            key={d.id}
+                            className={`rounded-xl py-2 text-center ${
+                              idx === 0
+                                ? "bg-[#2C2A29] text-white"
+                                : "bg-[#FAF6F2] text-[#2C2A29]"
+                            }`}
+                          >
+                            <span className="block text-[10px] uppercase tracking-wider opacity-80">
+                              {d.dayName}
+                            </span>
+                            <span className="block text-sm font-semibold tabular-nums">
+                              {d.dayNum}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                      <Link
+                        href="/turnos"
+                        className="inline-flex items-center justify-center w-full py-3 rounded-xl bg-[#2C2A29] text-[#FAF6F2] text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#3d3a39] transition-colors"
+                      >
+                        Reservar turno →
+                      </Link>
+                    </div>
                   </div>
 
-                  {/* Mini Calendario Informativo (Fecha Actual Real) */}
-                  <div className="sm:col-span-5 bg-[#FAF6F2] rounded-xl p-3.5 border border-[#EAE3DF] text-[10px] text-[#2C2A29] pointer-events-none select-none">
+                  {/* Mini Calendario Informativo en escritorio (md+) */}
+                  <div className="hidden md:block md:col-span-5 bg-[#FAF6F2] rounded-xl p-3.5 border border-[#EAE3DF] text-[10px] text-[#2C2A29] pointer-events-none select-none">
                     <div className="text-center font-medium pb-2 border-b border-[#C5A059]/30">
                       <span>{calendar.monthLabel}</span>
                     </div>
@@ -164,8 +211,8 @@ export default function Diseno1Page() {
         </section>
 
         {/* Sección 1 debajo del Hero — Los más elegidos */}
-        <section className="bg-[#FAF6F2] border-t border-[#C5A059]/45 py-16">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-14 space-y-10">
+        <section className="bg-[#FAF6F2] border-t border-[#C5A059]/45 py-12 sm:py-16">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 space-y-6 sm:space-y-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#C5A059]/40 pb-4">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.22em] text-[#C5A059]">
@@ -183,30 +230,31 @@ export default function Diseno1Page() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth px-5 md:px-0 pb-4 -mx-5 md:mx-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {featuredServices.map((service) => (
                 <article
                   key={service.id}
-                  className="flex flex-col justify-between gap-4"
+                  className="shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-center md:snap-align-none flex flex-col justify-between gap-4"
                 >
-                  <div className="space-y-4">
-                    <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#C5A059]/35 bg-[#EFE3DC]">
+                  <div className="space-y-3.5">
+                    <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#C5A059]/35 bg-[#EFE3DC]">
                       <Image
                         src={service.image}
                         alt={service.name}
                         fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        sizes="(max-width: 768px) 82vw, 33vw"
                         className="object-cover"
                       />
                     </div>
                     <div className="space-y-1.5">
                       <p className="text-[11px] uppercase tracking-[0.16em] text-[#C5A059] tabular-nums">
-                        {service.category} • {service.durationMinutes} min
+                        {service.category} • {service.durationMinutes} min •{" "}
+                        {formatPrice(service.price)}
                       </p>
                       <h3 className="font-serif text-2xl text-[#2C2A29]">
                         {service.name}
                       </h3>
-                      <p className="text-xs text-[#5C5552] leading-relaxed line-clamp-2">
+                      <p className="text-xs text-[#5C5552] leading-relaxed">
                         {service.shortDescription}
                       </p>
                     </div>
@@ -228,7 +276,7 @@ export default function Diseno1Page() {
                           durationMinutes: service.durationMinutes,
                         })
                       }
-                      className="text-xs uppercase tracking-[0.14em] text-[#2C2A29] border-b border-[#C5A059] pb-0.5 hover:text-[#7D4E4A] cursor-pointer"
+                      className="inline-flex items-center py-2.5 px-4 min-h-[44px] text-xs uppercase tracking-[0.14em] text-[#2C2A29] border border-[#C5A059]/60 rounded-full hover:bg-[#C5A059]/15 transition-colors cursor-pointer"
                     >
                       Reservar ↗
                     </button>
@@ -236,12 +284,16 @@ export default function Diseno1Page() {
                 </article>
               ))}
             </div>
+
+            <p className="md:hidden text-right text-[11px] text-[#8C7678]">
+              Desliza para ver más →
+            </p>
           </div>
         </section>
 
         {/* Sección 2 — Boutique en Casa */}
-        <section className="bg-[#F6EFEA]/55 py-16 border-t border-[#C5A059]/45">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-14 space-y-10">
+        <section className="bg-[#F6EFEA]/55 py-12 sm:py-16 border-t border-[#C5A059]/45">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 space-y-6 sm:space-y-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#C5A059]/40 pb-4">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.22em] text-[#C5A059]">
@@ -259,19 +311,19 @@ export default function Diseno1Page() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="flex md:grid md:grid-cols-4 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth px-5 md:px-0 pb-4 -mx-5 md:mx-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {featuredProducts.map((product) => (
                 <article
                   key={product.id}
-                  className="flex flex-col justify-between gap-4"
+                  className="shrink-0 w-[72%] sm:w-[50%] md:w-auto snap-center md:snap-align-none flex flex-col justify-between gap-4"
                 >
-                  <div className="space-y-4">
+                  <div className="space-y-3.5">
                     <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#C5A059]/40 bg-[#EFE3DC]">
                       <Image
                         src={product.image}
                         alt={product.name}
                         fill
-                        sizes="(max-width: 768px) 100vw, 25vw"
+                        sizes="(max-width: 768px) 72vw, 25vw"
                         className="object-cover"
                       />
                     </div>
@@ -300,7 +352,7 @@ export default function Diseno1Page() {
                           price: product.price,
                         })
                       }
-                      className="text-xs tracking-wide text-[#2C2A29] border-b border-[#C5A059] pb-0.5 hover:text-[#7D4E4A] transition-colors cursor-pointer"
+                      className="inline-flex items-center py-2 px-0 min-h-[40px] text-xs tracking-wide text-[#2C2A29] border-b border-[#C5A059] hover:text-[#7D4E4A] transition-colors cursor-pointer"
                     >
                       + Añadir a reserva
                     </button>
@@ -308,12 +360,16 @@ export default function Diseno1Page() {
                 </article>
               ))}
             </div>
+
+            <p className="md:hidden text-right text-[11px] text-[#8C7678]">
+              Desliza para ver más →
+            </p>
           </div>
         </section>
 
         {/* Sección 3 — Ubicación Editorial */}
-        <section className="bg-[#FAF6F2] py-16 border-t border-[#C5A059]/45">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <section className="bg-[#FAF6F2] py-12 sm:py-16 border-t border-[#C5A059]/45">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Columna Izquierda — Datos del Estudio */}
             <div className="lg:col-span-5 space-y-5">
               <div className="space-y-2">
@@ -340,7 +396,7 @@ export default function Diseno1Page() {
                 </p>
               </div>
 
-              <div className="pt-1">
+              <div className="pt-1 flex flex-wrap items-center gap-5">
                 <a
                   href="https://maps.google.com/?q=Av.+Alvear+1420+Buenos+Aires"
                   target="_blank"
@@ -349,20 +405,26 @@ export default function Diseno1Page() {
                 >
                   Abrir en Google Maps ↗
                 </a>
+                <a
+                  href="https://wa.me/5491148921020"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-xs text-[#2C2A29] border-b border-[#C5A059] pb-0.5 hover:text-[#7D4E4A] transition-colors"
+                >
+                  Consultar por WhatsApp ↗
+                </a>
               </div>
             </div>
 
             {/* Columna Derecha — Mapa Interactivo Enmarcado */}
             <div className="lg:col-span-7">
-              <div className="p-2 border border-[#C5A059]/60 rounded-2xl bg-[#F6EFEA]/60 shadow-xs overflow-hidden">
+              <div className="relative z-0 w-full h-[260px] lg:h-[320px] rounded-2xl overflow-hidden border border-[#C5A059]/40 bg-[#F6EFEA]">
                 <iframe
                   title="Ubicación AURA Estética en Av. Alvear 1420"
-                  src="https://maps.google.com/maps?q=Av.%20Alvear%201420,%20Buenos%20Aires&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                  width="100%"
-                  height="300"
-                  loading="lazy"
+                  src="https://maps.google.com/maps?q=Av.+Alvear+1420,+Buenos+Aires&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  className="w-full h-full border-0 block"
+                  allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="w-full h-[300px] rounded-xl border-0 filter sepia-[.15] contrast-[.95] opacity-95"
                 />
               </div>
             </div>

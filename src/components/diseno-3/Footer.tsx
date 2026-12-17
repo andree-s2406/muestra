@@ -45,8 +45,8 @@ export function Diseno3Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/admin/turnos" className="hover:text-[#2F2223]">
-                Agenda Interna
+              <Link href="/turnos" className="hover:text-[#2F2223]">
+                Reservar Turno
               </Link>
             </li>
           </ul>

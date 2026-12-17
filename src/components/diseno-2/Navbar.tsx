@@ -104,13 +104,6 @@ function NavbarContent({ darkHeroLogo = false }: Diseno2NavbarProps) {
             Ubicación
           </Link>
 
-          <Link
-            href="/diseno-2/catalogo"
-            className="pointer-events-auto hidden sm:inline-block ml-2 text-sm text-[#2C2A29] underline underline-offset-4 hover:text-[#C5A059] transition-colors"
-          >
-            Reservar ↗
-          </Link>
-
           <button
             type="button"
             onClick={openDrawer}
