@@ -15,3 +15,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Reglas de Diseño del Usuario
+
+- **Textos limpios sin cajas ni fondos:** No colocar fondos, cajas translúcidas (glassmorphism) ni bordes contenedores detrás de textos o párrafos descriptivos; los textos deben ir limpios directamente sobre el fondo principal.
+- **Cero emojis:** No usar emojis en la interfaz, textos de la aplicación ni comunicaciones.
+- **Uso mínimo de íconos/SVGs:** No colocar íconos SVG decorativos ni redundantes junto a textos, duraciones o etiquetas; usar solo los íconos estrictamente funcionales (ej. cerrar modal, bolsa de compra, menú móvil).
