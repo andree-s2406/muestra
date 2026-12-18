@@ -2,6 +2,7 @@
 
 import React, { Suspense, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Diseno3Navbar } from "@/components/diseno-3/Navbar";
 import { Diseno3Footer } from "@/components/diseno-3/Footer";
@@ -132,6 +133,12 @@ function Diseno3CatalogoContent() {
         <section className="bg-[#FFFFFF] pt-6 md:pt-12 pb-5 md:pb-8 border-b border-[#D4A3A0]/50">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 space-y-4 md:space-y-6">
             <div className="space-y-1.5 md:space-y-2">
+              <Link
+                href="/diseno-3"
+                className="inline-block text-xs text-[#2F2223]/65 hover:text-[#2F2223] transition-colors pb-1"
+              >
+                ← Volver al inicio
+              </Link>
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4A3A0]">
                 CARTA COMPLETA • 2026
               </p>

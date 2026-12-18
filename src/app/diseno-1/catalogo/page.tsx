@@ -210,22 +210,31 @@ function Diseno1CatalogoContent() {
                       >
                         Ver detalle
                       </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          addItem({
-                            kind: item.kind,
-                            id: item.id,
-                            name: item.name,
-                            category: item.category,
-                            price: item.price,
-                            durationMinutes: item.durationMinutes,
-                          })
-                        }
-                        className="text-xs md:text-sm text-[#2C2A29] underline decoration-[#C5A059]/60 underline-offset-4 hover:decoration-[#C5A059] hover:text-[#7D4E4A] cursor-pointer whitespace-nowrap"
-                      >
-                        Agendar ↗
-                      </button>
+                      {item.kind === "service" ? (
+                        <Link
+                          href={`/turnos?tema=diseno-1&servicio=${item.id}`}
+                          className="text-xs md:text-sm text-[#2C2A29] underline decoration-[#C5A059]/60 underline-offset-4 hover:decoration-[#C5A059] hover:text-[#7D4E4A] whitespace-nowrap"
+                        >
+                          Agendar ↗
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            addItem({
+                              kind: item.kind,
+                              id: item.id,
+                              name: item.name,
+                              category: item.category,
+                              price: item.price,
+                              durationMinutes: item.durationMinutes,
+                            })
+                          }
+                          className="text-xs md:text-sm text-[#2C2A29] underline decoration-[#C5A059]/60 underline-offset-4 hover:decoration-[#C5A059] hover:text-[#7D4E4A] cursor-pointer whitespace-nowrap"
+                        >
+                          Agendar ↗
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>

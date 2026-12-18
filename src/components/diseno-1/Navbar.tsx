@@ -54,7 +54,7 @@ function Diseno1NavbarContent() {
             </Link>
             <span className="text-[#C5A059]">•</span>
             <Link
-              href="/turnos"
+              href="/turnos?tema=diseno-1"
               className={`hover:text-[#2C2A29] transition-colors ${
                 isTurnos
                   ? "text-[#2C2A29] border-b border-[#C5A059] pb-0.5 font-medium"
@@ -127,7 +127,7 @@ function Diseno1NavbarContent() {
             Servicios
           </Link>
           <Link
-            href="/turnos"
+            href="/turnos?tema=diseno-1"
             onClick={() => setMobileMenuOpen(false)}
             className="py-1.5 border-b border-[#C5A059]/20"
           >

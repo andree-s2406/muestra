@@ -35,7 +35,7 @@ export function Diseno2Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/turnos" className="hover:text-white">
+                <Link href="/turnos?tema=diseno-2" className="hover:text-white">
                   Reservar Turno
                 </Link>
               </li>

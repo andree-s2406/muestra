@@ -121,7 +121,7 @@ export default function Diseno1Page() {
                 </p>
                 <div className="pt-1">
                   <Link
-                    href="/turnos"
+                    href="/turnos?tema=diseno-1"
                     className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#C5A059] text-[#2C2A29] text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#b59049] transition-colors"
                   >
                     Reservar turno →
@@ -164,7 +164,7 @@ export default function Diseno1Page() {
                         ))}
                       </div>
                       <Link
-                        href="/turnos"
+                        href="/turnos?tema=diseno-1"
                         className="inline-flex items-center justify-center w-full py-3 rounded-xl bg-[#2C2A29] text-[#FAF6F2] text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#3d3a39] transition-colors"
                       >
                         Reservar turno →
@@ -264,22 +264,12 @@ export default function Diseno1Page() {
                     <span className="text-sm font-medium tabular-nums text-[#2C2A29]">
                       {formatPrice(service.price)}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        addItem({
-                          kind: "service",
-                          id: service.id,
-                          name: service.name,
-                          category: service.category,
-                          price: service.price,
-                          durationMinutes: service.durationMinutes,
-                        })
-                      }
-                      className="inline-flex items-center py-2.5 px-4 min-h-[44px] text-xs uppercase tracking-[0.14em] text-[#2C2A29] border border-[#C5A059]/60 rounded-full hover:bg-[#C5A059]/15 transition-colors cursor-pointer"
+                    <Link
+                      href={`/turnos?tema=diseno-1&servicio=${service.id}`}
+                      className="inline-flex items-center py-2.5 px-4 min-h-[44px] text-xs uppercase tracking-[0.14em] text-[#2C2A29] border border-[#C5A059]/60 rounded-full hover:bg-[#C5A059]/15 transition-colors"
                     >
                       Reservar ↗
-                    </button>
+                    </Link>
                   </div>
                 </article>
               ))}

@@ -2,6 +2,7 @@
 
 import React, { Suspense, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
 import { Diseno2Navbar } from "@/components/diseno-2/Navbar";
@@ -267,13 +268,22 @@ function Diseno2CatalogoContent() {
                     Ver detalle
                   </button>
                   <span className="text-[#C5A059]">+</span>
-                  <button
-                    type="button"
-                    onClick={() => handleAddToCart(heroEntry)}
-                    className="text-[#2C2A29] underline underline-offset-4 hover:text-[#C5A059] transition-colors cursor-pointer"
-                  >
-                    Reservar
-                  </button>
+                  {heroEntry.kind === "service" ? (
+                    <Link
+                      href={`/turnos?tema=diseno-2&servicio=${heroEntry.id}`}
+                      className="text-[#2C2A29] underline underline-offset-4 hover:text-[#C5A059] transition-colors"
+                    >
+                      Reservar
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleAddToCart(heroEntry)}
+                      className="text-[#2C2A29] underline underline-offset-4 hover:text-[#C5A059] transition-colors cursor-pointer"
+                    >
+                      Reservar
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -345,13 +355,22 @@ function Diseno2CatalogoContent() {
                         <span className="hidden md:inline text-[#C5A059] text-xs">
                           •
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => handleAddToCart(entry)}
-                          className="text-xs tracking-wide text-[#2C2A29] border-b border-[#C5A059] pb-0.5 hover:text-[#7D4E4A] transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                          Agendar ↗
-                        </button>
+                        {entry.kind === "service" ? (
+                          <Link
+                            href={`/turnos?tema=diseno-2&servicio=${entry.id}`}
+                            className="text-xs tracking-wide text-[#2C2A29] border-b border-[#C5A059] pb-0.5 hover:text-[#7D4E4A] transition-colors whitespace-nowrap"
+                          >
+                            Agendar ↗
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleAddToCart(entry)}
+                            className="text-xs tracking-wide text-[#2C2A29] border-b border-[#C5A059] pb-0.5 hover:text-[#7D4E4A] transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            Agendar ↗
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>

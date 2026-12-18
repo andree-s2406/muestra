@@ -76,18 +76,6 @@ const FEATURED_FOUR = [
 export default function Diseno2Page() {
   const { addItem } = useCart();
 
-  const handleBookTreatment = (treatmentId: string) => {
-    const tr = TREATMENTS.find((t) => t.id === treatmentId) ?? TREATMENTS[0];
-    addItem({
-      kind: "service",
-      id: tr.id,
-      name: tr.name,
-      category: tr.category,
-      price: tr.price,
-      durationMinutes: tr.durationMinutes,
-    });
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2C2A29] overflow-x-clip">
       <Diseno2Navbar darkHeroLogo />
@@ -182,13 +170,12 @@ export default function Diseno2Page() {
                   <p className="text-sm text-[#5B524C] leading-relaxed">
                     {r.desc}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => handleBookTreatment(r.treatmentId)}
-                    className="inline-block pt-1 text-[13px] text-[#2C2A29] underline underline-offset-4 hover:text-[#C5A059] transition-colors cursor-pointer"
+                  <Link
+                    href={`/turnos?tema=diseno-2&servicio=${r.treatmentId}`}
+                    className="inline-block pt-1 text-[13px] text-[#2C2A29] underline underline-offset-4 hover:text-[#C5A059] transition-colors"
                   >
                     Ver detalle + Reservar
-                  </button>
+                  </Link>
                 </div>
               </article>
             ))}
@@ -259,13 +246,12 @@ export default function Diseno2Page() {
                         {formatPrice(item.price)}
                       </span>
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => handleBookTreatment(item.id)}
-                      className="text-xs uppercase tracking-[0.16em] text-[#2C2A29] underline underline-offset-4 hover:text-[#C5A059] transition-colors cursor-pointer"
+                    <Link
+                      href={`/turnos?tema=diseno-2&servicio=${item.id}`}
+                      className="text-xs uppercase tracking-[0.16em] text-[#2C2A29] underline underline-offset-4 hover:text-[#C5A059] transition-colors"
                     >
                       Reservar turno +
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </article>
