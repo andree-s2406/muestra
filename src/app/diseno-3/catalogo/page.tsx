@@ -129,19 +129,43 @@ function Diseno3CatalogoContent() {
 
       <main className="flex-1">
         {/* Cabecera Editorial */}
-        <section className="bg-[#FFFFFF] pt-12 pb-8 border-b border-[#D4A3A0]/50">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-14 space-y-6">
-            <div className="space-y-2">
+        <section className="bg-[#FFFFFF] pt-6 md:pt-12 pb-5 md:pb-8 border-b border-[#D4A3A0]/50">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 space-y-4 md:space-y-6">
+            <div className="space-y-1.5 md:space-y-2">
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4A3A0]">
                 CARTA COMPLETA • 2026
               </p>
-              <h1 className="font-serif text-4xl lg:text-5xl text-[#2F2223] font-normal">
+              <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-[#2F2223] font-normal">
                 Todos los Servicios &amp; Boutique
               </h1>
             </div>
 
-            {/* Barra de Filtros Minimalista */}
-            <div className="flex items-center gap-6 overflow-x-auto max-w-full pt-2 border-t border-[#D4A3A0]/40">
+            {/* Selector desplegable minimalista en móvil (< md) */}
+            <div className="md:hidden pt-1">
+              <div className="relative">
+                <select
+                  aria-label="Filtrar por categoría"
+                  value={activeFilter}
+                  onChange={(e) => handleFilter(e.target.value as FilterSlug)}
+                  className="w-full appearance-none bg-[#FFFFFF] border border-[#D4A3A0]/55 rounded-lg pl-3.5 pr-8 py-2.5 text-xs text-[#2F2223] focus:outline-none focus:border-[#2F2223]"
+                >
+                  {FILTER_TABS.map((tab) => (
+                    <option key={`mob-${tab.slug}`} value={tab.slug}>
+                      Categoría: {tab.label}
+                    </option>
+                  ))}
+                </select>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#D4A3A0]"
+                >
+                  ▾
+                </span>
+              </div>
+            </div>
+
+            {/* Barra de Filtros Minimalista en escritorio (md+) */}
+            <div className="hidden md:flex items-center gap-6 pt-2 border-t border-[#D4A3A0]/40">
               {FILTER_TABS.map((tab) => {
                 const active = activeFilter === tab.slug;
                 return (
@@ -166,7 +190,7 @@ function Diseno3CatalogoContent() {
         {/* Lista Editorial + Vista Previa */}
         <section className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
           {/* Columna Izquierda: Filas Tipográficas */}
-          <div className="lg:col-span-7 px-6 sm:px-8 lg:px-14 py-10 divide-y divide-[#D4A3A0]/45">
+          <div className="lg:col-span-7 px-5 sm:px-8 lg:px-14 pt-6 pb-14 md:py-10 divide-y divide-[#D4A3A0]/45">
             {visibleItems.map((item) => {
               const isSelected = previewItem?.id === item.id;
               return (
@@ -174,11 +198,11 @@ function Diseno3CatalogoContent() {
                   key={item.id}
                   onMouseEnter={() => setSelectedId(item.id)}
                   onClick={() => setSelectedId(item.id)}
-                  className={`py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors cursor-pointer ${
-                    isSelected ? "bg-[#F7E7E6]/25 px-3 -mx-3" : ""
+                  className={`py-5 md:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors cursor-pointer ${
+                    isSelected ? "lg:bg-[#F7E7E6]/25 lg:px-3 lg:-mx-3" : ""
                   }`}
                 >
-                  <div className="flex items-center gap-4 min-w-0">
+                  <div className="flex items-start sm:items-center gap-4 min-w-0">
                     <div className="relative w-16 h-16 shrink-0 overflow-hidden bg-[#F7E7E6]">
                       <Image
                         src={item.image}
@@ -192,10 +216,10 @@ function Diseno3CatalogoContent() {
                       <p className="text-[11px] uppercase tracking-[0.16em] text-[#D4A3A0] tabular-nums">
                         {item.category} • {item.durationOrSize}
                       </p>
-                      <h2 className="font-serif text-2xl text-[#2F2223] leading-snug">
+                      <h2 className="font-serif text-xl sm:text-2xl text-[#2F2223] leading-snug">
                         {item.name}
                       </h2>
-                      <p className="text-xs text-[#2F2223]/65 line-clamp-1">
+                      <p className="text-xs text-[#2F2223]/70 leading-relaxed lg:line-clamp-2">
                         {item.description}
                       </p>
                     </div>
@@ -221,9 +245,9 @@ function Diseno3CatalogoContent() {
             })}
           </div>
 
-          {/* Columna Derecha: Vista Previa Editorial en #F7E7E6 */}
+          {/* Columna Derecha: Vista Previa Editorial en #F7E7E6 (solo escritorio) */}
           {previewItem && (
-            <aside className="lg:col-span-5 bg-[#F7E7E6] border-t lg:border-t-0 lg:border-l border-[#D4A3A0]/50 p-8 lg:p-12 flex flex-col justify-start">
+            <aside className="hidden lg:flex lg:col-span-5 bg-[#F7E7E6] border-l border-[#D4A3A0]/50 p-8 lg:p-12 flex-col justify-start">
               <div className="lg:sticky lg:top-28 space-y-5">
                 <div className="w-full aspect-[4/3] relative overflow-hidden bg-[#EFE3DC]">
                   <Image

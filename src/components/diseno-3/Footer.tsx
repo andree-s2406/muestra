@@ -4,7 +4,7 @@ export function Diseno3Footer() {
   return (
     <footer
       id="espacio"
-      className="bg-[#FFFFFF] border-t border-[#D4A3A0]/45 pt-10 pb-24 md:py-12 px-5 sm:px-8 lg:px-14 text-[#2F2223]"
+      className="bg-[#FFFFFF] border-t border-[#D4A3A0]/45 pt-10 pb-28 md:py-12 px-5 sm:px-8 lg:px-14 text-[#2F2223]"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-12 gap-6 md:gap-8 text-xs items-start">
