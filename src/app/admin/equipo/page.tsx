@@ -83,14 +83,14 @@ export default function AdminEquipoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
       <AdminSidebar activeSection="equipo" />
 
-      <main className="flex-1 bg-[#FFFFFF] p-5 sm:p-7 space-y-6 min-w-0">
+      <main className="flex-1 bg-[#FFFFFF] p-5 pb-24 sm:p-7 lg:overflow-y-auto lg:pb-16 space-y-6 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="font-serif text-3xl text-[#2F2223] leading-tight">
-              Equipo &amp; Turnos
+              Equipo
             </h1>
             <p className="text-xs text-[#8C7678] mt-0.5">
               Especialistas activas, horarios laborales, descansos y esquema de

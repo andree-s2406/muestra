@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Plus, Search, X } from "lucide-react";
+import { Phone, Plus, Search, X } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import {
   AdminClient,
@@ -98,10 +98,10 @@ export default function AdminClientesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
       <AdminSidebar activeSection="clientes" />
 
-      <main className="flex-1 bg-[#FFFFFF] p-5 sm:p-7 space-y-5 min-w-0">
+      <main className="flex-1 bg-[#FFFFFF] p-4 pb-24 sm:p-7 lg:overflow-y-auto lg:pb-16 space-y-5 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="font-serif text-3xl text-[#2F2223] leading-tight">
@@ -125,7 +125,7 @@ export default function AdminClientesPage() {
 
         {/* Barra de búsqueda y filtro por etiquetas */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap pb-1 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {TAG_FILTERS.map((tag) => {
               const active = tagFilter === tag;
               const count =
@@ -137,7 +137,7 @@ export default function AdminClientesPage() {
                   key={tag}
                   type="button"
                   onClick={() => setTagFilter(tag)}
-                  className={`px-3 py-1.5 rounded-full text-xs border transition-colors cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs border transition-colors cursor-pointer ${
                     active
                       ? "bg-[#C48381] text-white border-[#C48381] font-medium"
                       : "bg-white text-[#5A4647] border-[#EED3D1] hover:border-[#C48381]"
@@ -161,8 +161,52 @@ export default function AdminClientesPage() {
           </div>
         </div>
 
-        {/* Tabla limpia sobre blanco puro */}
-        <div className="bg-white border border-[#EED3D1] rounded-xl overflow-hidden">
+        {/* Tarjetas limpias en móvil (< md) */}
+        <div className="md:hidden space-y-2.5">
+          {filteredClients.length === 0 ? (
+            <div className="bg-white border border-[#EED3D1] rounded-xl p-6 text-center text-xs text-[#8C7678]">
+              No se encontraron clientas con ese criterio.
+            </div>
+          ) : (
+            filteredClients.map((client) => (
+              <article
+                key={`mob-${client.id}`}
+                onClick={() => openClientDrawer(client)}
+                className="bg-white border border-[#EED3D1] rounded-xl p-3.5 space-y-2 cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-medium text-sm text-[#2F2223]">
+                    {client.name}
+                  </h2>
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] border shrink-0 ${
+                      TAG_STYLES[client.tag]
+                    }`}
+                  >
+                    {client.tag}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 text-[11px] text-[#5A4647]">
+                  <span className="tabular-nums truncate">
+                    {client.phone} • Última: {client.lastVisit}
+                  </span>
+                  <a
+                    href={`tel:${client.phone}`}
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`Contactar a ${client.name}`}
+                    className="p-1.5 rounded-full border border-[#EED3D1] text-[#5A4647] hover:text-[#C48381] shrink-0"
+                  >
+                    <Phone className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </article>
+            ))
+          )}
+        </div>
+
+        {/* Tabla limpia sobre blanco puro en escritorio (md+) */}
+        <div className="hidden md:block bg-white border border-[#EED3D1] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>

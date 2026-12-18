@@ -47,10 +47,10 @@ export default function AdminConfiguracionPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
       <AdminSidebar activeSection="configuracion" />
 
-      <main className="flex-1 bg-[#FFFFFF] p-5 sm:p-7 space-y-6 min-w-0">
+      <main className="flex-1 bg-[#FFFFFF] p-4 pb-24 sm:p-7 lg:overflow-y-auto lg:pb-16 space-y-6 min-w-0">
         <div>
           <h1 className="font-serif text-3xl text-[#2F2223] leading-tight">
             Configuración

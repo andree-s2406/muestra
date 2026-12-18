@@ -150,13 +150,13 @@ function AdminServiciosContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
       <AdminSidebar
         activeSection="servicios"
         activeServiceCategory={activeCategory}
       />
 
-      <main className="flex-1 bg-[#FFFFFF] p-5 sm:p-7 space-y-5 min-w-0">
+      <main className="flex-1 bg-[#FFFFFF] p-4 pb-24 sm:p-7 lg:overflow-y-auto lg:pb-16 space-y-5 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="font-serif text-3xl text-[#2F2223] leading-tight">
@@ -171,15 +171,56 @@ function AdminServiciosContent() {
           <button
             type="button"
             onClick={openNewModal}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C48381] hover:bg-[#B06F6D] text-white text-xs font-medium transition-colors cursor-pointer self-start sm:self-auto"
+            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C48381] hover:bg-[#B06F6D] text-white text-xs font-medium transition-colors cursor-pointer self-start sm:self-auto"
           >
             <Plus className="w-3.5 h-3.5" />
             Nuevo Servicio
           </button>
         </div>
 
-        {/* Filtros por categoría */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        {/* Móvil (< md): + Nuevo Servicio a la izquierda y Categoría dropdown a la derecha */}
+        <div className="md:hidden flex items-center justify-between gap-2.5">
+          <button
+            type="button"
+            onClick={openNewModal}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#C48381] hover:bg-[#B06F6D] text-white text-xs font-medium transition-colors cursor-pointer shrink-0"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Nuevo Servicio
+          </button>
+
+          <div className="relative flex-1 min-w-0 max-w-[200px]">
+            <select
+              aria-label="Filtrar por categoría"
+              value={activeCategory}
+              onChange={(e) =>
+                handleSelectCategory(e.target.value as "Todas" | ServiceCategory)
+              }
+              className="w-full appearance-none bg-white border border-[#EED3D1] rounded-lg pl-3 pr-7 py-2 text-xs text-[#2F2223] focus:outline-none focus:border-[#C48381] truncate"
+            >
+              {CATEGORIES.map((cat) => {
+                const count =
+                  cat === "Todas"
+                    ? services.length
+                    : services.filter((s) => s.category === cat).length;
+                return (
+                  <option key={`msel-${cat}`} value={cat}>
+                    Categoría: {cat === "Todas" ? "Todas" : cat} ({count})
+                  </option>
+                );
+              })}
+            </select>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-[#8C7678]"
+            >
+              ▾
+            </span>
+          </div>
+        </div>
+
+        {/* Filtros por categoría en escritorio (md+) */}
+        <div className="hidden md:flex items-center gap-1.5 flex-wrap">
           {CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
             const count =
@@ -191,7 +232,7 @@ function AdminServiciosContent() {
                 key={cat}
                 type="button"
                 onClick={() => handleSelectCategory(cat)}
-                className={`px-3 py-1.5 rounded-full text-xs border transition-colors cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs border transition-colors cursor-pointer ${
                   active
                     ? "bg-[#C48381] text-white border-[#C48381] font-medium"
                     : "bg-white text-[#5A4647] border-[#EED3D1] hover:border-[#C48381]"
@@ -203,8 +244,123 @@ function AdminServiciosContent() {
           })}
         </div>
 
-        {/* Tabla editable */}
-        <div className="bg-white border border-[#EED3D1] rounded-xl overflow-hidden">
+        {/* Tarjetas limpias en móvil (< md) */}
+        <div className="md:hidden space-y-3">
+          {filteredServices.map((service) => (
+            <article
+              key={`mob-${service.id}`}
+              className={`bg-white border border-[#EED3D1] rounded-xl p-4 space-y-3 ${
+                service.active ? "" : "opacity-75 bg-[#FAF6F6]/60"
+              }`}
+            >
+              {/* Línea superior: nombre completo + categoría en 1 línea */}
+              <div className="flex items-start justify-between gap-2.5">
+                <h2 className="font-medium text-sm text-[#2F2223] leading-snug">
+                  {service.name}
+                </h2>
+                <span className="shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] bg-[#F9ECEB] text-[#5A4647] border border-[#EED3D1]">
+                  {service.category}
+                </span>
+              </div>
+
+              {/* Línea media: descripción completa */}
+              <p className="text-xs text-[#5A4647] leading-relaxed">
+                {service.shortDescription}
+              </p>
+
+              {/* Línea inferior: Duración y Precio editables lado a lado */}
+              <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-[#F3E2E1]">
+                <div>
+                  <label className="block text-[10px] uppercase tracking-wider text-[#8C7678] mb-1">
+                    Duración
+                  </label>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="number"
+                      min={15}
+                      step={5}
+                      value={service.durationMinutes}
+                      onChange={(e) =>
+                        updateField(
+                          service.id,
+                          "durationMinutes",
+                          Number(e.target.value)
+                        )
+                      }
+                      aria-label={`Duración móvil de ${service.name}`}
+                      className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#EED3D1] rounded-md tabular-nums focus:outline-none focus:border-[#C48381]"
+                    />
+                    <span className="text-[11px] text-[#8C7678] shrink-0">
+                      min
+                    </span>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[10px] uppercase tracking-wider text-[#8C7678] mb-1">
+                    Precio ($)
+                  </label>
+                  <div className="flex items-center gap-1">
+                    <span className="text-xs text-[#8C7678] shrink-0">$</span>
+                    <input
+                      type="number"
+                      min={0}
+                      step={1000}
+                      value={service.price}
+                      onChange={(e) =>
+                        updateField(
+                          service.id,
+                          "price",
+                          Number(e.target.value)
+                        )
+                      }
+                      aria-label={`Precio móvil de ${service.name}`}
+                      className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#EED3D1] rounded-md tabular-nums focus:outline-none focus:border-[#C48381]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-1">
+                <button
+                  type="button"
+                  onClick={() => toggleVisibility(service.id)}
+                  className="inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <span
+                    className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
+                      service.active ? "bg-[#C48381]" : "bg-[#E5DADA]"
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
+                        service.active ? "translate-x-4.5" : "translate-x-1"
+                      }`}
+                    />
+                  </span>
+                  <span
+                    className={`text-[11px] font-medium ${
+                      service.active ? "text-[#3B6E52]" : "text-[#8C7678]"
+                    }`}
+                  >
+                    {service.active ? "Activo" : "Oculto"}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => openEditModal(service)}
+                  className="text-xs font-medium text-[#C48381] hover:text-[#2F2223] cursor-pointer"
+                >
+                  Editar
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Tabla editable escritorio intacta (md+) */}
+        <div className="hidden md:block bg-white border border-[#EED3D1] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>

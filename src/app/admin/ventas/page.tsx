@@ -104,11 +104,11 @@ export default function AdminVentasPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
       <AdminSidebar activeSection="ventas" />
 
-      <main className="flex-1 bg-[#FFFFFF] p-5 sm:p-7 space-y-6 min-w-0">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <main className="flex-1 bg-[#FFFFFF] p-4 pb-24 sm:p-7 lg:overflow-y-auto lg:pb-16 space-y-5 sm:space-y-6 min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div>
             <h1 className="font-serif text-3xl text-[#2F2223] leading-tight">
               Ventas &amp; Caja
@@ -122,66 +122,115 @@ export default function AdminVentasPage() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C48381] hover:bg-[#B06F6D] text-white text-xs font-medium transition-colors cursor-pointer self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-[#C48381] hover:bg-[#B06F6D] text-white text-[11px] sm:text-xs font-medium transition-colors cursor-pointer self-start sm:self-auto shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             Registrar Movimiento / Gasto
           </button>
         </div>
 
-        {/* 4 tarjetas KPI superiores */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div className="bg-white border border-[#EED3D1] rounded-xl p-5">
-            <p className="text-[11px] uppercase tracking-wider text-[#8C7678]">
+        {/* 4 tarjetas KPI superiores (2x2 en móvil) */}
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+          <div className="bg-white border border-[#EED3D1] rounded-xl p-3.5 sm:p-5">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8C7678]">
               Ingresos del día
             </p>
-            <p className="font-serif text-3xl text-[#2F2223] mt-1.5 tabular-nums">
+            <p className="font-serif text-2xl sm:text-3xl text-[#2F2223] mt-1 sm:mt-1.5 tabular-nums">
               {formatPrice(kpis.dayIncome)}
             </p>
-            <p className="text-[11px] text-[#3B6E52] mt-1">
-              Cobros acreditados y señas
+            <p className="text-[10px] sm:text-[11px] text-[#3B6E52] mt-0.5 sm:mt-1">
+              Cobros y señas
             </p>
           </div>
 
-          <div className="bg-white border border-[#EED3D1] rounded-xl p-5">
-            <p className="text-[11px] uppercase tracking-wider text-[#8C7678]">
+          <div className="bg-white border border-[#EED3D1] rounded-xl p-3.5 sm:p-5">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8C7678]">
               Señas cobradas
             </p>
-            <p className="font-serif text-3xl text-[#2F2223] mt-1.5 tabular-nums">
+            <p className="font-serif text-2xl sm:text-3xl text-[#2F2223] mt-1 sm:mt-1.5 tabular-nums">
               {formatPrice(kpis.deposits)}
             </p>
-            <p className="text-[11px] text-[#8C7678] mt-1">
+            <p className="text-[10px] sm:text-[11px] text-[#8C7678] mt-0.5 sm:mt-1">
               Reservas aseguradas
             </p>
           </div>
 
-          <div className="bg-white border border-[#EED3D1] rounded-xl p-5">
-            <p className="text-[11px] uppercase tracking-wider text-[#8C7678]">
+          <div className="bg-white border border-[#EED3D1] rounded-xl p-3.5 sm:p-5">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8C7678]">
               Pendiente de cobro
             </p>
-            <p className="font-serif text-3xl text-[#9A6B2F] mt-1.5 tabular-nums">
+            <p className="font-serif text-2xl sm:text-3xl text-[#9A6B2F] mt-1 sm:mt-1.5 tabular-nums">
               {formatPrice(kpis.pending)}
             </p>
-            <p className="text-[11px] text-[#8C7678] mt-1">
-              Saldos al finalizar sesión
+            <p className="text-[10px] sm:text-[11px] text-[#8C7678] mt-0.5 sm:mt-1">
+              Saldos de sesión
             </p>
           </div>
 
-          <div className="bg-white border border-[#EED3D1] rounded-xl p-5">
-            <p className="text-[11px] uppercase tracking-wider text-[#8C7678]">
+          <div className="bg-white border border-[#EED3D1] rounded-xl p-3.5 sm:p-5">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8C7678]">
               Ticket promedio
             </p>
-            <p className="font-serif text-3xl text-[#2F2223] mt-1.5 tabular-nums">
+            <p className="font-serif text-2xl sm:text-3xl text-[#2F2223] mt-1 sm:mt-1.5 tabular-nums">
               {formatPrice(kpis.avgTicket)}
             </p>
-            <p className="text-[11px] text-[#8C7678] mt-1">
-              Por atención registrada
+            <p className="text-[10px] sm:text-[11px] text-[#8C7678] mt-0.5 sm:mt-1">
+              Por atención
             </p>
           </div>
         </div>
 
-        {/* Filtros por medio de pago y estado */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        {/* Filtros móviles compactos en 1 fila (2 selectores) */}
+        <div className="lg:hidden grid grid-cols-2 gap-2.5">
+          <div className="relative">
+            <select
+              aria-label="Filtrar por medio de pago"
+              value={methodFilter}
+              onChange={(e) =>
+                setMethodFilter(e.target.value as "Todos" | PaymentMethod)
+              }
+              className="w-full appearance-none bg-white border border-[#EED3D1] rounded-lg pl-3 pr-7 py-2 text-xs text-[#2F2223] focus:outline-none focus:border-[#C48381]"
+            >
+              {PAYMENT_METHODS.map((m) => (
+                <option key={`m-${m}`} value={m}>
+                  Medio: {m}
+                </option>
+              ))}
+            </select>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-[#8C7678]"
+            >
+              ▾
+            </span>
+          </div>
+
+          <div className="relative">
+            <select
+              aria-label="Filtrar por estado"
+              value={statusFilter}
+              onChange={(e) =>
+                setStatusFilter(e.target.value as "Todos" | PaymentStatus)
+              }
+              className="w-full appearance-none bg-white border border-[#EED3D1] rounded-lg pl-3 pr-7 py-2 text-xs text-[#2F2223] focus:outline-none focus:border-[#C48381]"
+            >
+              {PAYMENT_STATUSES.map((st) => (
+                <option key={`s-${st}`} value={st}>
+                  Estado: {st}
+                </option>
+              ))}
+            </select>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-[#8C7678]"
+            >
+              ▾
+            </span>
+          </div>
+        </div>
+
+        {/* Filtros escritorio intactos (lg+) */}
+        <div className="hidden lg:flex lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] uppercase tracking-wider text-[#8C7678] mr-1">
               Medio:
@@ -229,8 +278,64 @@ export default function AdminVentasPage() {
           </div>
         </div>
 
-        {/* Listado de movimientos */}
-        <div className="bg-white border border-[#EED3D1] rounded-xl overflow-hidden">
+        {/* Tarjetas de movimientos en móvil (< lg) */}
+        <div className="lg:hidden space-y-2.5">
+          {filteredMovements.length === 0 ? (
+            <div className="bg-white border border-[#EED3D1] rounded-xl p-6 text-center text-xs text-[#8C7678]">
+              No hay movimientos con los filtros seleccionados.
+            </div>
+          ) : (
+            filteredMovements.map((mov) => (
+              <article
+                key={`mob-${mov.id}`}
+                className="bg-white border border-[#EED3D1] rounded-xl p-3.5 space-y-2"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <p className="font-medium text-sm text-[#2F2223] leading-snug">
+                    {mov.concept}
+                  </p>
+                  <span
+                    className={`text-sm font-medium tabular-nums shrink-0 ${
+                      mov.type === "Gasto"
+                        ? "text-[#9E5659]"
+                        : "text-[#3B6E52]"
+                    }`}
+                  >
+                    {mov.type === "Gasto" ? "− " : "+ "}
+                    {formatPrice(mov.amount)}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 text-[11px] text-[#8C7678]">
+                  <span className="truncate">
+                    {mov.time} • {mov.clientOrProvider} • {mov.method}
+                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {mov.status === "Pendiente" && (
+                      <button
+                        type="button"
+                        onClick={() => markAsPaid(mov.id)}
+                        className="text-[11px] font-medium text-[#C48381] underline underline-offset-2 cursor-pointer"
+                      >
+                        Cobrar
+                      </button>
+                    )}
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] border ${
+                        STATUS_BADGE[mov.status]
+                      }`}
+                    >
+                      {mov.status}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))
+          )}
+        </div>
+
+        {/* Tabla de movimientos escritorio intacta (lg+) */}
+        <div className="hidden lg:block bg-white border border-[#EED3D1] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>

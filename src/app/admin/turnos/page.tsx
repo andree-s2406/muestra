@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
+  Phone,
   Plus,
   Search,
   X,
@@ -362,12 +363,27 @@ export default function AdminTurnosPage() {
   };
 
   // Current time indicator at 11:45 when viewing today (2026-12-16)
+  // Weekly strip for mobile (Monday to Sunday containing selectedDate)
+  const mobileWeekDays = useMemo(() => {
+    const [y, m, d] = selectedDate.split("-").map(Number);
+    const current = new Date(y, (m || 1) - 1, d || 1);
+    const mondayOffset = (current.getDay() + 6) % 7;
+    const mondayISO = addDaysISO(selectedDate, -mondayOffset);
+    const LETTERS = ["L", "M", "M", "J", "V", "S", "D"];
+    return LETTERS.map((letter, i) => {
+      const iso = addDaysISO(mondayISO, i);
+      const dayNum = Number(iso.split("-")[2]);
+      const hasApts = appointments.some((a) => a.date === iso);
+      return { letter, dayNum, iso, hasApts };
+    });
+  }, [selectedDate, appointments]);
+
   const showNowLine = selectedDate === "2026-12-16";
   const nowMinutesFromStart = 11 * 60 + 45 - START_HOUR * 60;
   const nowTopPx = (nowMinutesFromStart / 60) * HOUR_HEIGHT;
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
       <AdminSidebar
         activeSection="turnos"
         appointmentsCount={dayBaseAppointments.length}
@@ -378,7 +394,275 @@ export default function AdminTurnosPage() {
       />
 
       {/* Lienzo Principal */}
-      <main className="flex-1 bg-[#FFFFFF] p-5 sm:p-7 space-y-5 min-w-0">
+      <main className="flex-1 bg-[#FFFFFF] p-4 sm:p-7 lg:p-6 lg:flex lg:flex-col lg:min-h-0 lg:overflow-hidden space-y-5 lg:space-y-0 min-w-0">
+        {/* VISTA MÓVIL ÁGIL (< lg) */}
+        <div className="lg:hidden space-y-4 pb-24">
+          {/* Mes desplegable + Tira semanal horizontal */}
+          <div className="space-y-3">
+            <div className="relative inline-block">
+              <button
+                type="button"
+                onClick={() => setCalendarPopoverOpen((v) => !v)}
+                className="font-serif text-xl text-[#2F2223] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>{popoverGrid.label}</span>
+                <span className="text-xs text-[#C48381]">▾</span>
+              </button>
+
+              {calendarPopoverOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-30"
+                    onClick={() => setCalendarPopoverOpen(false)}
+                  />
+                  <div className="absolute left-0 top-full mt-2 z-40 w-64 bg-white border border-[#EED3D1] rounded-xl p-4 shadow-md text-xs text-[#2F2223]">
+                    <div className="flex items-center justify-between pb-2.5 border-b border-[#F3E2E1]">
+                      <button
+                        type="button"
+                        onClick={() => handleStepPopoverMonth(-1)}
+                        aria-label="Mes anterior"
+                        className="p-1 text-[#5A4647] hover:text-[#2F2223] cursor-pointer"
+                      >
+                        <ChevronLeft className="w-3.5 h-3.5" />
+                      </button>
+                      <span className="font-medium">{popoverGrid.label}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleStepPopoverMonth(1)}
+                        aria-label="Mes siguiente"
+                        className="p-1 text-[#5A4647] hover:text-[#2F2223] cursor-pointer"
+                      >
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-7 gap-1 text-center text-[10px] text-[#8C7678] py-2">
+                      <span>L</span>
+                      <span>M</span>
+                      <span>M</span>
+                      <span>J</span>
+                      <span>V</span>
+                      <span>S</span>
+                      <span>D</span>
+                    </div>
+
+                    <div className="grid grid-cols-7 gap-1 text-center tabular-nums">
+                      {popoverGrid.blanks.map((b) => (
+                        <span key={`mb-${b}`} />
+                      ))}
+                      {popoverGrid.days.map(({ dayNum, iso }) => {
+                        const isSelected = iso === selectedDate;
+                        const hasApts = appointments.some(
+                          (a) => a.date === iso
+                        );
+                        return (
+                          <button
+                            key={`m-${iso}`}
+                            type="button"
+                            onClick={() => {
+                              setSelectedDate(iso);
+                              setCalendarPopoverOpen(false);
+                            }}
+                            className={`relative h-7 w-7 mx-auto rounded-md flex items-center justify-center text-[11px] transition-colors cursor-pointer ${
+                              isSelected
+                                ? "bg-[#C48381] text-white font-medium"
+                                : "hover:bg-[#F9ECEB] text-[#2F2223]"
+                            }`}
+                          >
+                            {dayNum}
+                            {hasApts && !isSelected && (
+                              <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-[#C48381]" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div className="grid grid-cols-7 gap-1.5">
+              {mobileWeekDays.map((d) => {
+                const isSelected = d.iso === selectedDate;
+                return (
+                  <button
+                    key={d.iso}
+                    type="button"
+                    onClick={() => setSelectedDate(d.iso)}
+                    className={`py-2 rounded-xl flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+                      isSelected
+                        ? "bg-[#C48381] text-white font-medium"
+                        : "bg-[#F9ECEB]/60 text-[#2F2223]"
+                    }`}
+                  >
+                    <span className="text-[10px] opacity-75">{d.letter}</span>
+                    <span className="text-xs tabular-nums">{d.dayNum}</span>
+                    <span
+                      className={`w-1 h-1 rounded-full ${
+                        d.hasApts
+                          ? isSelected
+                            ? "bg-white"
+                            : "bg-[#C48381]"
+                          : "bg-transparent"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Resumen y acción en una fila */}
+          <div className="flex items-center justify-between gap-3 pt-1">
+            <p className="text-sm font-medium text-[#2F2223] tabular-nums">
+              {activeDayDisplay.short.replace("Hoy • ", "")} •{" "}
+              {dayAppointments.length}{" "}
+              {dayAppointments.length === 1 ? "turno" : "turnos"}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => {
+                setNewDate(selectedDate);
+                setNewModalOpen(true);
+              }}
+              className="inline-flex items-center gap-1 px-3.5 py-2 text-xs font-medium bg-[#C48381] hover:bg-[#B06F6D] text-white rounded-lg cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Nuevo Turno
+            </button>
+          </div>
+
+          {/* Filtros móviles en una fila limpia (2 selectores) */}
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="relative">
+              <select
+                aria-label="Filtrar por estado"
+                value={statusFilter}
+                onChange={(e) =>
+                  setStatusFilter(e.target.value as "Todos" | AppointmentStatus)
+                }
+                className="w-full appearance-none bg-white border border-[#EED3D1] rounded-lg pl-3 pr-7 py-2 text-xs text-[#2F2223] focus:outline-none focus:border-[#C48381]"
+              >
+                {STATUS_FILTERS.map((st) => {
+                  const label =
+                    st === "Todos"
+                      ? "Todos"
+                      : st === "Confirmada"
+                        ? "Confirmados"
+                        : st === "Pendiente"
+                          ? "Pendientes"
+                          : st === "Completada"
+                            ? "Completados"
+                            : "Cancelados";
+                  return (
+                    <option key={`mst-${st}`} value={st}>
+                      Estado: {label}
+                    </option>
+                  );
+                })}
+              </select>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-[#8C7678]"
+              >
+                ▾
+              </span>
+            </div>
+
+            <div className="relative">
+              <select
+                aria-label="Filtrar por especialidad"
+                value={categoryFilter}
+                onChange={(e) =>
+                  setCategoryFilter(
+                    e.target.value as "Todas" | ServiceCategory
+                  )
+                }
+                className="w-full appearance-none bg-white border border-[#EED3D1] rounded-lg pl-3 pr-7 py-2 text-xs text-[#2F2223] focus:outline-none focus:border-[#C48381]"
+              >
+                {CATEGORY_OPTIONS.map((cat) => (
+                  <option key={`mcat-${cat}`} value={cat}>
+                    {cat === "Todas" ? "Especialidad: Todas" : cat}
+                  </option>
+                ))}
+              </select>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-[#8C7678]"
+              >
+                ▾
+              </span>
+            </div>
+          </div>
+
+          {/* Tarjetas limpias de turnos del día */}
+          <div className="space-y-3">
+            {dayAppointments.length === 0 ? (
+              <div className="bg-white border border-[#EED3D1] rounded-xl p-6 text-center text-xs text-[#8C7678]">
+                No hay turnos agendados para este día con los filtros actuales.
+              </div>
+            ) : (
+              dayAppointments.map((apt) => (
+                <article
+                  key={`mob-${apt.id}`}
+                  onClick={() => setEditingAppointment(apt)}
+                  className={`bg-white border border-[#EED3D1] border-l-4 rounded-xl p-4 space-y-2.5 cursor-pointer ${
+                    APPOINTMENT_BLOCK_STYLES[apt.status]
+                  }`}
+                >
+                  {/* Línea superior: rango horario + estado */}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium tabular-nums">
+                      {apt.startTime} –{" "}
+                      {formatEndTime(apt.startTime, apt.durationMinutes)}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] border ${
+                        APPOINTMENT_BADGE_STYLES[apt.status]
+                      }`}
+                    >
+                      {apt.status}
+                    </span>
+                  </div>
+
+                  {/* Línea central: clienta y servicio completos */}
+                  <div className="space-y-0.5">
+                    <p className="font-semibold text-sm text-[#2F2223]">
+                      {apt.clientName}
+                    </p>
+                    <p className="text-xs text-[#5A4647] leading-snug">
+                      {apt.treatmentName}
+                    </p>
+                  </div>
+
+                  {/* Línea inferior: especialista, precio y contacto */}
+                  <div className="pt-2 border-t border-[#F3E2E1] flex items-center justify-between gap-2 text-xs">
+                    <span className="text-[#8C7678]">{apt.specialistName}</span>
+                    <div className="flex items-center gap-3">
+                      <span className="font-medium text-[#2F2223] tabular-nums">
+                        {formatPrice(apt.price)}
+                      </span>
+                      <a
+                        href={`tel:${apt.clientPhone}`}
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`Llamar a ${apt.clientName}`}
+                        className="p-1.5 rounded-full border border-[#EED3D1] text-[#5A4647] hover:text-[#C48381]"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))
+            )}
+          </div>
+        </div>
+
+        {/* VISTA ESCRITORIO CON SCROLL INTERNO (lg+) */}
+        <div className="hidden lg:flex lg:flex-col lg:flex-1 lg:min-h-0 lg:gap-4">
+        <div className="shrink-0 space-y-4">
         {/* Fila 1: Título + Controles */}
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div>
@@ -620,13 +904,14 @@ export default function AdminTurnosPage() {
             )}
           </div>
         </div>
+        </div>
 
-        {/* VISTA DÍA: Grilla de Calendario en Columnas por Especialista */}
+        {/* VISTA DÍA: Grilla de Calendario con scroll vertical propio */}
         {calendarMode === "Día" && (
-          <section className="border border-[#EED3D1] rounded-xl overflow-x-auto bg-white">
+          <section className="flex-1 min-h-0 border border-[#EED3D1] rounded-xl overflow-auto bg-white pb-16">
             <div className="min-w-[820px]">
-              {/* Cabecera fija unificada de especialistas */}
-              <div className="flex border-b border-[#EED3D1] bg-[#FDF8F8]">
+              {/* Cabecera fija unificada de especialistas (sticky al scrollear horas) */}
+              <div className="sticky top-0 z-20 flex border-b border-[#EED3D1] bg-[#FDF8F8]">
                 <div className="w-16 shrink-0 border-r border-[#F3E2E1]" />
                 <div
                   className={`flex-1 grid ${
@@ -821,7 +1106,7 @@ export default function AdminTurnosPage() {
         {/* VISTA ESPECIALISTAS */}
         {calendarMode === "Especialistas" && (
           <section
-            className={`grid grid-cols-1 ${
+            className={`flex-1 min-h-0 overflow-y-auto pb-16 items-start grid grid-cols-1 ${
               visibleSpecialists.length > 1
                 ? "md:grid-cols-3"
                 : "md:grid-cols-1 max-w-xl"
@@ -890,7 +1175,7 @@ export default function AdminTurnosPage() {
 
         {/* VISTA SEMANA */}
         {calendarMode === "Semana" && (
-          <section className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <section className="flex-1 min-h-0 overflow-y-auto pb-16 grid grid-cols-1 md:grid-cols-5 gap-4 items-start">
             {WEEK_DAYS.map((day) => {
               const items = appointments
                 .filter((a) => {
@@ -955,6 +1240,7 @@ export default function AdminTurnosPage() {
             })}
           </section>
         )}
+        </div>
       </main>
 
       {/* Modal: Editar / Reprogramar Turno */}

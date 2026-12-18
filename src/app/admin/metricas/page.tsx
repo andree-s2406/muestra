@@ -223,10 +223,10 @@ export default function AdminMetricasPage() {
   const maxBookings = Math.max(...data.topServices.map((s) => s.bookings));
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
       <AdminSidebar activeSection="metricas" />
 
-      <main className="flex-1 bg-[#FFFFFF] p-5 sm:p-7 space-y-6 min-w-0">
+      <main className="flex-1 bg-[#FFFFFF] p-4 pb-24 sm:p-7 lg:overflow-y-auto lg:pb-16 space-y-5 sm:space-y-6 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="font-serif text-3xl text-[#2F2223] leading-tight">
@@ -257,37 +257,37 @@ export default function AdminMetricasPage() {
           </div>
         </div>
 
-        {/* KPIs resumen */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div className="bg-white border border-[#EED3D1] rounded-xl p-5">
-            <p className="text-[11px] uppercase tracking-wider text-[#8C7678]">
+        {/* KPIs resumen (2x2 en móvil) */}
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+          <div className="bg-white border border-[#EED3D1] rounded-xl p-3.5 sm:p-5">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8C7678]">
               Ingresos totales
             </p>
-            <p className="font-serif text-3xl text-[#2F2223] mt-1.5 tabular-nums">
+            <p className="font-serif text-2xl sm:text-3xl text-[#2F2223] mt-1 sm:mt-1.5 tabular-nums">
               {formatPrice(data.totalRevenue)}
             </p>
           </div>
-          <div className="bg-white border border-[#EED3D1] rounded-xl p-5">
-            <p className="text-[11px] uppercase tracking-wider text-[#8C7678]">
+          <div className="bg-white border border-[#EED3D1] rounded-xl p-3.5 sm:p-5">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8C7678]">
               Turnos completados
             </p>
-            <p className="font-serif text-3xl text-[#2F2223] mt-1.5 tabular-nums">
+            <p className="font-serif text-2xl sm:text-3xl text-[#2F2223] mt-1 sm:mt-1.5 tabular-nums">
               {data.completedTurns}
             </p>
           </div>
-          <div className="bg-white border border-[#EED3D1] rounded-xl p-5">
-            <p className="text-[11px] uppercase tracking-wider text-[#8C7678]">
+          <div className="bg-white border border-[#EED3D1] rounded-xl p-3.5 sm:p-5">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8C7678]">
               Tasa de ocupación
             </p>
-            <p className="font-serif text-3xl text-[#3B6E52] mt-1.5 tabular-nums">
+            <p className="font-serif text-2xl sm:text-3xl text-[#3B6E52] mt-1 sm:mt-1.5 tabular-nums">
               {data.occupancyRate}%
             </p>
           </div>
-          <div className="bg-white border border-[#EED3D1] rounded-xl p-5">
-            <p className="text-[11px] uppercase tracking-wider text-[#8C7678]">
+          <div className="bg-white border border-[#EED3D1] rounded-xl p-3.5 sm:p-5">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8C7678]">
               Recurrencia de clientas
             </p>
-            <p className="font-serif text-3xl text-[#C48381] mt-1.5 tabular-nums">
+            <p className="font-serif text-2xl sm:text-3xl text-[#C48381] mt-1 sm:mt-1.5 tabular-nums">
               {data.recurrenceRate}%
             </p>
           </div>
@@ -296,7 +296,7 @@ export default function AdminMetricasPage() {
         {/* Gráficos minimalistas */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Ingresos por día */}
-          <section className="lg:col-span-6 bg-white border border-[#EED3D1] rounded-xl p-6 flex flex-col justify-between">
+          <section className="lg:col-span-6 bg-white border border-[#EED3D1] rounded-xl p-4 sm:p-6 flex flex-col justify-between overflow-hidden">
             <div>
               <h2 className="font-serif text-xl text-[#2F2223]">
                 Ingresos por día
@@ -306,7 +306,7 @@ export default function AdminMetricasPage() {
               </p>
             </div>
 
-            <div className="mt-8 h-52 flex items-end justify-between gap-4 border-b border-[#F3E2E1] pb-3">
+            <div className="mt-6 sm:mt-8 h-48 sm:h-52 flex items-end justify-between gap-2 sm:gap-4 px-1 border-b border-[#F3E2E1] pb-3">
               {data.dailyRevenue.map((item, idx) => {
                 const heightPct = Math.max(
                   14,
@@ -321,20 +321,20 @@ export default function AdminMetricasPage() {
                 return (
                   <div
                     key={item.label}
-                    className="flex-1 flex flex-col items-center justify-end h-full gap-2"
+                    className="flex-1 min-w-0 flex flex-col items-center justify-end h-full gap-1.5 sm:gap-2"
                   >
-                    <span className="text-[10px] text-[#5A4647] tabular-nums">
+                    <span className="text-[9px] sm:text-[10px] text-[#5A4647] tabular-nums whitespace-nowrap">
                       {formatPrice(item.amount)}
                     </span>
                     <div
-                      className={`w-full max-w-[44px] rounded-t-lg transition-all ${barColor}`}
+                      className={`w-full max-w-[30px] sm:max-w-[44px] rounded-t-lg transition-all ${barColor}`}
                       style={{ height: `${heightPct}%` }}
                     />
                   </div>
                 );
               })}
             </div>
-            <div className="flex justify-between gap-4 pt-2.5">
+            <div className="flex justify-between gap-2 sm:gap-4 px-1 pt-2.5">
               {data.dailyRevenue.map((item) => (
                 <div
                   key={item.label}
@@ -347,7 +347,7 @@ export default function AdminMetricasPage() {
           </section>
 
           {/* Ocupación por especialista */}
-          <section className="lg:col-span-6 bg-white border border-[#EED3D1] rounded-xl p-6 space-y-6">
+          <section className="lg:col-span-6 bg-white border border-[#EED3D1] rounded-xl p-4 sm:p-6 space-y-6">
             <div>
               <h2 className="font-serif text-xl text-[#2F2223]">
                 Ocupación por especialista
@@ -367,17 +367,17 @@ export default function AdminMetricasPage() {
                     : "bg-[#E2B5B3]";
                 return (
                   <div key={sp.name} className="space-y-2">
-                    <div className="flex items-baseline justify-between text-xs">
-                      <div>
-                        <span className="font-medium text-[#2F2223]">
+                    <div className="flex items-center justify-between gap-3 text-xs">
+                      <div className="min-w-0">
+                        <span className="font-medium text-[#2F2223] block sm:inline">
                           {sp.name}
                         </span>
-                        <span className="text-[#8C7678] ml-2">
+                        <span className="text-[11px] sm:text-xs text-[#8C7678] block sm:inline sm:ml-2">
                           {sp.specialty}
                         </span>
                       </div>
-                      <span className="font-medium text-[#2F2223] tabular-nums">
-                        {sp.pct}% ({sp.turns} turnos)
+                      <span className="font-medium text-[#2F2223] tabular-nums whitespace-nowrap shrink-0">
+                        {sp.pct}% • {sp.turns} turnos
                       </span>
                     </div>
                     <div className="h-2.5 w-full rounded-full bg-[#F9ECEB] overflow-hidden">

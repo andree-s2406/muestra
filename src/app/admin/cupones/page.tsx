@@ -48,10 +48,10 @@ export default function AdminCuponesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#FFFFFF] text-[#2F2223] flex flex-col lg:flex-row">
       <AdminSidebar activeSection="cupones" />
 
-      <main className="flex-1 bg-[#FFFFFF] p-5 sm:p-7 space-y-6 min-w-0">
+      <main className="flex-1 bg-[#FFFFFF] p-4 pb-24 sm:p-7 lg:overflow-y-auto lg:pb-16 space-y-6 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="font-serif text-3xl text-[#2F2223] leading-tight">
@@ -90,13 +90,53 @@ export default function AdminCuponesPage() {
                 className="bg-white border border-[#EED3D1] rounded-xl p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-3">
+                  {/* Cabecera móvil en 2 líneas limpias (< sm) */}
+                  <div className="sm:hidden space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-sm font-semibold tracking-wider text-[#2F2223] px-2.5 py-1 bg-[#F9ECEB] border border-[#EED3D1] rounded-md">
+                        {coupon.code}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => toggleCoupon(coupon.id)}
+                        className="inline-flex items-center gap-2 shrink-0 cursor-pointer"
+                      >
+                        <span
+                          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
+                            coupon.active ? "bg-[#C48381]" : "bg-[#E5DADA]"
+                          }`}
+                        >
+                          <span
+                            className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
+                              coupon.active ? "translate-x-4.5" : "translate-x-1"
+                            }`}
+                          />
+                        </span>
+                        <span
+                          className={`text-[11px] font-medium ${
+                            coupon.active ? "text-[#3B6E52]" : "text-[#8C7678]"
+                          }`}
+                        >
+                          {coupon.active ? "Activo" : "Pausado"}
+                        </span>
+                      </button>
+                    </div>
+                    <p className="font-serif text-2xl text-[#C48381] whitespace-nowrap">
+                      {discountLabel}
+                    </p>
+                    <p className="text-xs text-[#5A4647]">
+                      {coupon.description}
+                    </p>
+                  </div>
+
+                  {/* Cabecera escritorio intacta (sm+) */}
+                  <div className="hidden sm:flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2.5">
                         <span className="font-mono text-sm font-semibold tracking-wider text-[#2F2223] px-2.5 py-1 bg-[#F9ECEB] border border-[#EED3D1] rounded-md">
                           {coupon.code}
                         </span>
-                        <span className="font-serif text-xl text-[#C48381]">
+                        <span className="font-serif text-xl text-[#C48381] whitespace-nowrap">
                           {discountLabel}
                         </span>
                       </div>
